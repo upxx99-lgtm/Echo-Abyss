@@ -1,8 +1,10 @@
 package dev.echoabyss;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,15 +40,28 @@ public final class SonicBlast {
         SoundWaves.emit(level, target.position(), 10.0);
     }
 
+    /** Finds an effect by any of its names, so a renamed constant does not break the build. */
+    @SuppressWarnings("unchecked")
+    private static Holder<MobEffect> effect(String... names) {
+        for (String name : names) {
+            try {
+                return (Holder<MobEffect>) MobEffects.class.getField(name).get(null);
+            } catch (ReflectiveOperationException e) {
+                // try the next name
+            }
+        }
+        throw new IllegalStateException("No mob effect found: " + names[0]);
+    }
+
     /** Stun: heavy slowness, nausea, weakness and slow digging. Blind adds Blindness and Darkness. */
     public static void stun(LivingEntity target, boolean blind) {
-        target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 70, 3));
-        target.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 120, 0));
-        target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1));
-        target.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 100, 1));
+        target.addEffect(new MobEffectInstance(effect("SLOWNESS", "MOVEMENT_SLOWDOWN"), 70, 3));
+        target.addEffect(new MobEffectInstance(effect("NAUSEA", "CONFUSION"), 120, 0));
+        target.addEffect(new MobEffectInstance(effect("WEAKNESS"), 100, 1));
+        target.addEffect(new MobEffectInstance(effect("MINING_FATIGUE", "DIG_SLOWDOWN"), 100, 1));
         if (blind) {
-            target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0));
-            target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200, 0));
+            target.addEffect(new MobEffectInstance(effect("BLINDNESS"), 60, 0));
+            target.addEffect(new MobEffectInstance(effect("DARKNESS"), 200, 0));
         }
     }
 }

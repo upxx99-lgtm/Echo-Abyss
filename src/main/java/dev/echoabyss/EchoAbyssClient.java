@@ -18,12 +18,12 @@ public class EchoAbyssClient implements ClientModInitializer {
         // the upgrade template shows the same kind of tooltip as the vanilla netherite template
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
             if (stack.getItem() == ModItems.ECHO_UPGRADE_TEMPLATE || stack.getItem() == ModItems.BELL_UPGRADE_TEMPLATE) {
-                boolean bell = stack.getItem() == ModItems.BELL_UPGRADE_TEMPLATE;
-                lines.add(Component.translatable(bell ? "tooltip.echo_abyss.bell_template.upgrade" : "tooltip.echo_abyss.template.upgrade").withStyle(ChatFormatting.GRAY));
+                boolean isBell = stack.getItem() == ModItems.BELL_UPGRADE_TEMPLATE;
+                lines.add(Component.translatable(isBell ? "tooltip.echo_abyss.bell_template.upgrade" : "tooltip.echo_abyss.template.upgrade").withStyle(ChatFormatting.GRAY));
                 lines.add(Component.translatable("tooltip.echo_abyss.template.applies_to").withStyle(ChatFormatting.GRAY));
-                lines.add(Component.literal(" ").append(Component.translatable(bell ? "tooltip.echo_abyss.bell_template.applies_to_value" : "tooltip.echo_abyss.template.applies_to_value")).withStyle(ChatFormatting.BLUE));
+                lines.add(Component.literal(" ").append(Component.translatable(isBell ? "tooltip.echo_abyss.bell_template.applies_to_value" : "tooltip.echo_abyss.template.applies_to_value")).withStyle(ChatFormatting.BLUE));
                 lines.add(Component.translatable("tooltip.echo_abyss.template.ingredients").withStyle(ChatFormatting.GRAY));
-                lines.add(Component.literal(" ").append(Component.translatable(bell ? "tooltip.echo_abyss.bell_template.ingredients_value" : "tooltip.echo_abyss.template.ingredients_value")).withStyle(ChatFormatting.BLUE));
+                lines.add(Component.literal(" ").append(Component.translatable(isBell ? "tooltip.echo_abyss.bell_template.ingredients_value" : "tooltip.echo_abyss.template.ingredients_value")).withStyle(ChatFormatting.BLUE));
             }
         });
 
