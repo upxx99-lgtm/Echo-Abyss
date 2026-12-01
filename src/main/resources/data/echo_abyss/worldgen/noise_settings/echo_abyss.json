@@ -9,7 +9,7 @@
   "disable_mob_generation": false,
   "legacy_random_source": true,
   "noise": {
-    "height": 4096,
+    "height": 512,
     "min_y": -64,
     "size_horizontal": 2,
     "size_vertical": 1
@@ -58,7 +58,7 @@
                       "argument2": {
                         "type": "minecraft:add",
                         "argument1": 23.4375,
-                        "argument2": "minecraft:end/base_3d_noise"
+                        "argument2": "minecraft:end/sloped_cheese"
                       }
                     }
                   }

@@ -20,6 +20,7 @@ public class EchoAbyss implements ModInitializer {
 		ModEntities.initialize();
 		ModItems.initialize();
 		SoundWaves.initialize();
+		AbyssRealm.initialize();
 		LootInjection.initialize();
 		LOGGER.info("Echo Abyss loaded (stage 1: sound waves)");
 	}

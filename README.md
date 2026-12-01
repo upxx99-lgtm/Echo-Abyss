@@ -38,3 +38,14 @@ gradlew build
 
 ## Лицензия
 Лицензия пока не выбрана.
+
+## V6 changes
+- Fixed world creation hang: dimension height 4096 -> 512 (limit is 4064 and top must be <= 2032).
+- Vanilla End-like terrain (central island + outer islands) via `minecraft:end/sloped_cheese`.
+- Two biomes (checkerboard, 1024-block squares): `echo_islands` (Echo Warden) and `bell_islands` (Bell Warden).
+- Echo Dragon (Ender Dragon + sound waves: damage, stun, blindness) guards the central island. After it dies a glowing pad appears at the center; stand on it 3 s to travel to the outer islands (sneak = bell side).
+- Echo City structure (`echo_city.nbt`), Echo Compass registered (recipe added).
+- Echo Blaze renamed Ringing Guardian ("Звонкий страж"): shoots weak sound waves (stun only).
+- Echo Warden drops Echo Crystal (`echo_fragment`); Bell Warden drops Bell Crystal. Echo template uses Echo Crystal, new Bell template uses Bell Crystal.
+- Bell Mace: only via Bell Upgrade Template + vanilla mace + Echo Ingot.
+- New mob and item textures, spawn eggs for both wardens.

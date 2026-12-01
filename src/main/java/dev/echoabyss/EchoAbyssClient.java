@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.particle.EndRodParticle;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.EnderDragonRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.network.chat.Component;
 
@@ -16,12 +17,13 @@ public class EchoAbyssClient implements ClientModInitializer {
 
         // the upgrade template shows the same kind of tooltip as the vanilla netherite template
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
-            if (stack.getItem() == ModItems.ECHO_UPGRADE_TEMPLATE) {
-                lines.add(Component.translatable("tooltip.echo_abyss.template.upgrade").withStyle(ChatFormatting.GRAY));
+            if (stack.getItem() == ModItems.ECHO_UPGRADE_TEMPLATE || stack.getItem() == ModItems.BELL_UPGRADE_TEMPLATE) {
+                boolean bell = stack.getItem() == ModItems.BELL_UPGRADE_TEMPLATE;
+                lines.add(Component.translatable(bell ? "tooltip.echo_abyss.bell_template.upgrade" : "tooltip.echo_abyss.template.upgrade").withStyle(ChatFormatting.GRAY));
                 lines.add(Component.translatable("tooltip.echo_abyss.template.applies_to").withStyle(ChatFormatting.GRAY));
-                lines.add(Component.literal(" ").append(Component.translatable("tooltip.echo_abyss.template.applies_to_value")).withStyle(ChatFormatting.BLUE));
+                lines.add(Component.literal(" ").append(Component.translatable(bell ? "tooltip.echo_abyss.bell_template.applies_to_value" : "tooltip.echo_abyss.template.applies_to_value")).withStyle(ChatFormatting.BLUE));
                 lines.add(Component.translatable("tooltip.echo_abyss.template.ingredients").withStyle(ChatFormatting.GRAY));
-                lines.add(Component.literal(" ").append(Component.translatable("tooltip.echo_abyss.template.ingredients_value")).withStyle(ChatFormatting.BLUE));
+                lines.add(Component.literal(" ").append(Component.translatable(bell ? "tooltip.echo_abyss.bell_template.ingredients_value" : "tooltip.echo_abyss.template.ingredients_value")).withStyle(ChatFormatting.BLUE));
             }
         });
 
@@ -29,6 +31,7 @@ public class EchoAbyssClient implements ClientModInitializer {
         EntityRendererProvider<MiniWarden> bell = context -> new MiniWardenRenderer(context, ModModelLayers.BELL_WARDEN, "bell_warden");
         EntityRenderers.register(ModEntities.ECHO_WARDEN, echo);
         EntityRenderers.register(ModEntities.BELL_WARDEN, bell);
+        EntityRenderers.register(ModEntities.ECHO_DRAGON, EnderDragonRenderer::new);
         EntityRenderers.register(ModEntities.ECHO_BLAZE, EchoBlazeRenderer::new);
         EntityRenderers.register(ModEntities.ECHO_GOLEM, EchoGolemRenderer::new);
 

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "echo_abyss:echo_fragment",
+    "S": "echo_abyss:echo_shard",
+    "C": "minecraft:compass"
+  },
+  "pattern": [
+    " F ",
+    "SCS",
+    " F "
+  ],
+  "result": {
+    "id": "echo_abyss:echo_compass"
+  }
+}
