@@ -41,11 +41,11 @@ public final class ModItems {
 
 	// ---- wave items ----
 	public static final Item TUNING_FORK = register("tuning_fork",
-		p -> new WaveItem(p, 24.0, 0.0, 100, ModSounds.ECHO_FORK, 1.0F),
+		p -> new WaveItem(p, 24.0, 0.0, 100, ModSounds.ECHO_FORK, 1.0F, ModEntities.ECHO_WARDEN),
 		new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
 	public static final Item ECHO_BELL = register("echo_bell",
-		p -> new WaveItem(p, 12.0, 12.0, 40, ModSounds.ECHO_BELL, 1.0F),
+		p -> new WaveItem(p, 12.0, 12.0, 40, ModSounds.ECHO_BELL, 1.0F, ModEntities.BELL_WARDEN),
 		new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
 	// Teleporter: has durability, every trip INTO the abyss costs 1. Repair with Echo Shards in an anvil.
@@ -57,9 +57,6 @@ public final class ModItems {
 	public static final Item ECHO_SHARD = register("echo_shard", Item::new, new Item.Properties());
 	public static final Item ECHO_INGOT = register("echo_ingot", Item::new, new Item.Properties());
 	public static final Item ECHO_UPGRADE_TEMPLATE = register("echo_upgrade_template", Item::new, new Item.Properties());
-	// golden template: the only way to upgrade a mace
-	public static final Item BELL_UPGRADE_TEMPLATE = register("bell_upgrade_template", Item::new, new Item.Properties());
-	public static final Item ECHO_COMPASS = register("echo_compass", DungeonCompassItem::new, new Item.Properties().stacksTo(1));
 
 	// ---- ore block ----
 	public static final Block ECHO_ORE = registerBlock("echo_ore", Block::new,
@@ -92,9 +89,6 @@ public final class ModItems {
 	public static final Item ECHO_SPEAR = register("echo_spear", Item::new,
 		new Item.Properties().spear(ECHO_MATERIAL, 2.8F, 0.3F, 1.4F, 1.1F, 2.0F, 1.1F, 0.15F, 0.25F, 0.45F));
 
-	public static final Item BELL_MACE = register("bell_mace", BellMaceItem::new,
-		new Item.Properties().rarity(Rarity.EPIC).durability(1800).repairable(REPAIRS_ECHO_GEAR).attributes(BellMaceItem.attributes()));
-
 	// ---- spawn eggs for the mini-bosses ----
 	public static final Item ECHO_WARDEN_SPAWN_EGG = register("echo_warden_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntities.ECHO_WARDEN));
 	public static final Item BELL_WARDEN_SPAWN_EGG = register("bell_warden_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntities.BELL_WARDEN));
@@ -104,6 +98,7 @@ public final class ModItems {
 
 	// dropped by the Echo Blaze; used to craft the dungeon compass
 	public static final Item ECHO_FRAGMENT = register("echo_fragment", Item::new, new Item.Properties());
+	public static final Item ECHO_COMPASS = register("echo_compass", DungeonCompassItem::new, new Item.Properties().stacksTo(1));
 
 	// ---- armor ----
 	public static final Item ECHO_HELMET = register("echo_helmet", Item::new,
@@ -141,9 +136,6 @@ public final class ModItems {
 			output.accept(ECHO_PILLAR);
 			output.accept(ECHO_GLOW);
 			output.accept(ECHO_UPGRADE_TEMPLATE);
-			output.accept(BELL_UPGRADE_TEMPLATE);
-			output.accept(ECHO_COMPASS);
-			output.accept(BELL_MACE);
 			output.accept(ECHO_SWORD);
 			output.accept(ECHO_PICKAXE);
 			output.accept(ECHO_AXE);
@@ -159,6 +151,7 @@ public final class ModItems {
 			output.accept(ECHO_BLAZE_SPAWN_EGG);
 			output.accept(ECHO_GOLEM_SPAWN_EGG);
 			output.accept(ECHO_FRAGMENT);
+			output.accept(ECHO_COMPASS);
 		})
 		.build();
 

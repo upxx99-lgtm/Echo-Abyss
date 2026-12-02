@@ -106,7 +106,7 @@ public class MiniWardenModel extends EntityModel<MiniWardenRenderState> {
 
         // arms: swing while walking, big swing when attacking
         float armSwing = Mth.cos(walkPos * 0.6F) * 0.7F * walkSpeed;
-        float attack = Mth.sin(state.attack * Mth.PI);
+        float attack = angry ? Math.max(0.0F, Mth.sin(age * 0.35F)) * 0.6F : 0.0F;
         this.leftArm.xRot = armSwing - attack * 1.4F - (angry ? 0.5F : 0.0F);
         this.rightArm.xRot = -armSwing - attack * 1.8F - (angry ? 0.5F : 0.0F);
         this.leftArm.zRot = angry ? 0.2F + 0.06F * Mth.sin(age * 0.3F) : 0.05F + 0.03F * breathe;

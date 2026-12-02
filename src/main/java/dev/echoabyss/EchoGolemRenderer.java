@@ -22,7 +22,6 @@ public class EchoGolemRenderer extends MobRenderer<EchoGolem, MiniWardenRenderSt
     @Override
     public void extractRenderState(EchoGolem entity, MiniWardenRenderState state, float tickProgress) {
         super.extractRenderState(entity, state, tickProgress);
-        state.attack = entity.getAttackAnim(tickProgress);
         if (entity.isAggressive()) {
             state.mood = 1;
         } else if (entity.getHealth() < entity.getMaxHealth() * 0.4F) {

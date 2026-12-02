@@ -9,7 +9,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.golem.IronGolem;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.warden.Warden;
 
@@ -17,7 +16,6 @@ public final class ModEntities {
     public static final ResourceKey<EntityType<?>> ECHO_WARDEN_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_warden"));
     public static final ResourceKey<EntityType<?>> BELL_WARDEN_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("bell_warden"));
     public static final ResourceKey<EntityType<?>> ECHO_BLAZE_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_blaze"));
-    public static final ResourceKey<EntityType<?>> ECHO_DRAGON_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_dragon"));
     public static final ResourceKey<EntityType<?>> ECHO_GOLEM_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_golem"));
 
     // Warden has 500 health and 30 damage. These are weaker, but still bosses.
@@ -42,16 +40,7 @@ public final class ModEntities {
         .clientTrackingRange(10)
         .build(ECHO_GOLEM_KEY);
 
-    public static final EntityType<EchoDragon> ECHO_DRAGON = EntityType.Builder.of(EchoDragon::new, MobCategory.MONSTER)
-        .sized(16.0F, 8.0F)
-        .fireImmune()
-        .clientTrackingRange(10)
-        .build(ECHO_DRAGON_KEY);
-
     static {
-        Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_DRAGON_KEY, ECHO_DRAGON);
-        FabricDefaultAttributeRegistry.register(ECHO_DRAGON, EnderDragon.createAttributes()
-            .add(Attributes.MAX_HEALTH, 250.0));
         Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_WARDEN_KEY, ECHO_WARDEN);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, BELL_WARDEN_KEY, BELL_WARDEN);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_BLAZE_KEY, ECHO_BLAZE);

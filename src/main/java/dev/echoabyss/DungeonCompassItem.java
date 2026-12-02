@@ -2,25 +2,27 @@ package dev.echoabyss;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Random;
 import java.util.UUID;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.structure.Structure;
 
-/** Right click: tells the distance and direction to the nearest dungeon. */
+/**
+ * Right click in the Echo dimension: tells the distance and direction to the nearest dungeon.
+ * It uses the same spacing, separation and salt as data/echo_abyss/worldgen/structure_set/echo_ruins.json.
+ */
 public class DungeonCompassItem extends Item {
-    private static final TagKey<Structure> DUNGEONS = TagKey.create(Registries.STRUCTURE, EchoAbyss.id("echo_dungeon"));
+    private static final int SPACING = 12;
+    private static final int SEPARATION = 4;
+    private static final int SALT = 1472951;
+    private static final int SEARCH_REGIONS = 6;
+
     private final Map<UUID, Long> lastUse = new HashMap<>();
 
     public DungeonCompassItem(Item.Properties properties) {
@@ -29,7 +31,7 @@ public class DungeonCompassItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player user, InteractionHand hand) {
-        if (!(level instanceof ServerLevel serverLevel) || !(user instanceof ServerPlayer serverPlayer)) {
+        if (!(level instanceof ServerLevel serverLevel)) {
             return InteractionResult.PASS;
         }
         long now = serverLevel.getGameTime();
@@ -39,21 +41,36 @@ public class DungeonCompassItem extends Item {
         }
         this.lastUse.put(user.getUUID(), now);
 
-        BlockPos found = serverLevel.findNearestMapStructure(DUNGEONS, user.blockPosition(), 100, false);
-        if (found == null) {
-            serverPlayer.connection.send(new ClientboundSetActionBarTextPacket(
-                Component.translatable("message.echo_abyss.compass.none")
-            ));
-        } else {
-            double dx = found.getX() - user.getX();
-            double dz = found.getZ() - user.getZ();
-            int distance = (int) Math.sqrt(dx * dx + dz * dz);
-            int sector = Math.floorMod(Math.round((float) (Math.toDegrees(Math.atan2(dz, dx)) / 45.0)), 8);
-            serverPlayer.connection.send(new ClientboundSetActionBarTextPacket(
-                Component.translatable("message.echo_abyss.compass.found", distance,
-                    Component.translatable("compass.echo_abyss.dir." + sector))
-            ));
+        if (!serverLevel.dimension().equals(AbyssKeyItem.ABYSS)) {
+            user.sendOverlayMessage(Component.translatable("message.echo_abyss.compass.wrong_world"));
+            return InteractionResult.SUCCESS;
         }
+
+        long seed = serverLevel.getSeed();
+        int regionX = Math.floorDiv(((int) Math.floor(user.getX())) >> 4, SPACING);
+        int regionZ = Math.floorDiv(((int) Math.floor(user.getZ())) >> 4, SPACING);
+        double best = Double.MAX_VALUE;
+        double bestDx = 0.0;
+        double bestDz = 0.0;
+        for (int rx = regionX - SEARCH_REGIONS; rx <= regionX + SEARCH_REGIONS; rx++) {
+            for (int rz = regionZ - SEARCH_REGIONS; rz <= regionZ + SEARCH_REGIONS; rz++) {
+                Random random = new Random((long) rx * 341873128712L + (long) rz * 132897987541L + seed + (long) SALT);
+                int chunkX = rx * SPACING + random.nextInt(SPACING - SEPARATION);
+                int chunkZ = rz * SPACING + random.nextInt(SPACING - SEPARATION);
+                double dx = chunkX * 16.0 + 8.0 - user.getX();
+                double dz = chunkZ * 16.0 + 8.0 - user.getZ();
+                double distance = dx * dx + dz * dz;
+                if (distance < best) {
+                    best = distance;
+                    bestDx = dx;
+                    bestDz = dz;
+                }
+            }
+        }
+
+        int blocks = (int) Math.sqrt(best);
+        int sector = Math.floorMod(Math.round((float) (Math.toDegrees(Math.atan2(bestDz, bestDx)) / 45.0)), 8);
+        user.sendOverlayMessage(Component.translatable("message.echo_abyss.compass.found", blocks, Component.translatable("compass.echo_abyss.dir." + sector)));
         return InteractionResult.SUCCESS;
     }
 }
