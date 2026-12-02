@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -37,11 +38,17 @@ public final class AbyssRealm {
     }
 
     public static void initialize() {
-        ServerTickEvents.END_WORLD_TICK.register(AbyssRealm::tick);
+        ServerTickEvents.END_SERVER_TICK.register(AbyssRealm::onServerTick);
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             cleared = false;
             GATE_TIMERS.clear();
         });
+    }
+
+    public static void onServerTick(MinecraftServer server) {
+        for (ServerLevel level : server.getAllLevels()) {
+            tick(level);
+        }
     }
 
     private static BlockPos centerTop(ServerLevel level) {
