@@ -96,8 +96,6 @@ public final class ModItems {
 	public static final Item ECHO_BLAZE_SPAWN_EGG = register("echo_blaze_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntities.ECHO_BLAZE));
 	public static final Item ECHO_GOLEM_SPAWN_EGG = register("echo_golem_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntities.ECHO_GOLEM));
 
-	// dropped by the Echo Blaze; used to craft the dungeon compass
-	public static final Item ECHO_FRAGMENT = register("echo_fragment", Item::new, new Item.Properties());
 	public static final Item ECHO_COMPASS = register("echo_compass", DungeonCompassItem::new, new Item.Properties().stacksTo(1));
 
 	// ---- armor ----
@@ -150,7 +148,6 @@ public final class ModItems {
 			output.accept(BELL_WARDEN_SPAWN_EGG);
 			output.accept(ECHO_BLAZE_SPAWN_EGG);
 			output.accept(ECHO_GOLEM_SPAWN_EGG);
-			output.accept(ECHO_FRAGMENT);
 			output.accept(ECHO_COMPASS);
 		})
 		.build();

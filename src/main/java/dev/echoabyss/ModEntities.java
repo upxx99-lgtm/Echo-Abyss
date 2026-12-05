@@ -11,14 +11,12 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.warden.Warden;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 
 public final class ModEntities {
     public static final ResourceKey<EntityType<?>> ECHO_WARDEN_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_warden"));
     public static final ResourceKey<EntityType<?>> BELL_WARDEN_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("bell_warden"));
     public static final ResourceKey<EntityType<?>> ECHO_BLAZE_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_blaze"));
     public static final ResourceKey<EntityType<?>> ECHO_GOLEM_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_golem"));
-    public static final ResourceKey<EntityType<?>> ECHO_DRAGON_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_dragon"));
 
     // Warden has 500 health and 30 damage. These are weaker, but still bosses.
     public static final EntityType<EchoWarden> ECHO_WARDEN = EntityType.Builder.of(EchoWarden::new, MobCategory.MONSTER)
@@ -42,17 +40,11 @@ public final class ModEntities {
         .clientTrackingRange(10)
         .build(ECHO_GOLEM_KEY);
 
-    public static final EntityType<EchoDragon> ECHO_DRAGON = EntityType.Builder.of(EchoDragon::new, MobCategory.MONSTER)
-        .sized(16.0F, 8.0F)
-        .clientTrackingRange(160)
-        .build(ECHO_DRAGON_KEY);
-
     static {
         Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_WARDEN_KEY, ECHO_WARDEN);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, BELL_WARDEN_KEY, BELL_WARDEN);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_BLAZE_KEY, ECHO_BLAZE);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_GOLEM_KEY, ECHO_GOLEM);
-        Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_DRAGON_KEY, ECHO_DRAGON);
         FabricDefaultAttributeRegistry.register(ECHO_WARDEN, Warden.createAttributes()
             .add(Attributes.MAX_HEALTH, 150.0)
             .add(Attributes.ATTACK_DAMAGE, 18.0));
@@ -64,9 +56,6 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(ECHO_GOLEM, IronGolem.createAttributes()
             .add(Attributes.MAX_HEALTH, 80.0)
             .add(Attributes.ATTACK_DAMAGE, 10.0));
-        FabricDefaultAttributeRegistry.register(ECHO_DRAGON, EnderDragon.createAttributes()
-            .add(Attributes.MAX_HEALTH, 200.0)
-            .add(Attributes.ATTACK_DAMAGE, 15.0));
     }
 
     private ModEntities() {
