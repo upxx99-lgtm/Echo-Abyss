@@ -6,7 +6,7 @@
 			"entries": [
 				{
 					"type": "minecraft:item",
-					"name": "echo_abyss:echo_fragment",
+					"name": "echo_abyss:bell_crystal",
 					"functions": [
 						{
 							"function": "minecraft:set_count",

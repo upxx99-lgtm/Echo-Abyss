@@ -3,7 +3,7 @@
 	"key": {
 		"N": "minecraft:netherite_ingot",
 		"T": "echo_abyss:echo_upgrade_template",
-		"F": "echo_abyss:echo_fragment"
+		"F": "echo_abyss:bell_crystal"
 	},
 	"pattern": [
 		"NTN",

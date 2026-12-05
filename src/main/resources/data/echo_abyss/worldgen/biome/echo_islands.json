@@ -35,24 +35,6 @@
 		"misc": [],
 		"monster": [
 			{
-				"type": "minecraft:enderman",
-				"maxCount": 3,
-				"minCount": 1,
-				"weight": 60
-			},
-			{
-				"type": "minecraft:skeleton",
-				"maxCount": 3,
-				"minCount": 2,
-				"weight": 20
-			},
-			{
-				"type": "minecraft:zombie",
-				"maxCount": 3,
-				"minCount": 2,
-				"weight": 20
-			},
-			{
 				"type": "echo_abyss:echo_blaze",
 				"maxCount": 2,
 				"minCount": 1,
