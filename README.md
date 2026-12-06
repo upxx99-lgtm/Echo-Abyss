@@ -1,12 +1,25 @@
-﻿# Echo Abyss — Batch 1
+﻿# Echo Abyss — Batch 3
 
-Java source code + blockstates + equipment + item models + lang + block/item models.
+Data packs (dimension, loot_table, recipe, structure, tags, worldgen) + fabric.mod.json.
 
 ## Contents
-- src/main/java/dev/echoabyss/ — все 27 .java файлов мода
-- src/main/resources/assets/echo_abyss/blockstates/ — 8 blockstate JSON
-- src/main/resources/assets/echo_abyss/equipment/ — 1 equipment JSON (броня)
-- src/main/resources/assets/echo_abyss/items/ — 36 item model JSON
-- src/main/resources/assets/echo_abyss/lang/ — en_us.json, ru_ru.json
-- src/main/resources/assets/echo_abyss/models/block/ — 7 block model JSON
-- src/main/resources/assets/echo_abyss/models/item/ — 30+ item model JSON
+- src/main/resources/data/echo_abyss/dimension/ — echo_abyss.json
+- src/main/resources/data/echo_abyss/dimension_type/ — echo_abyss.json
+- src/main/resources/data/echo_abyss/loot_table/blocks/ — 7 JSON
+- src/main/resources/data/echo_abyss/loot_table/chests/ — 2 JSON
+- src/main/resources/data/echo_abyss/loot_table/entities/ — 4 JSON
+- src/main/resources/data/echo_abyss/recipe/ — 27 JSON рецептов
+- src/main/resources/data/echo_abyss/structure/ — 3 .nbt структуры
+- src/main/resources/data/echo_abyss/tags/block/ — 1 JSON
+- src/main/resources/data/echo_abyss/tags/item/ — 2 JSON
+- src/main/resources/data/echo_abyss/tags/worldgen/biome/ — 2 JSON
+- src/main/resources/data/echo_abyss/tags/worldgen/structure/ — 2 JSON
+- src/main/resources/data/echo_abyss/worldgen/biome/ — 2 JSON
+- src/main/resources/data/echo_abyss/worldgen/configured_feature/ — 1 JSON
+- src/main/resources/data/echo_abyss/worldgen/noise_settings/ — 1 JSON
+- src/main/resources/data/echo_abyss/worldgen/placed_feature/ — 4 JSON
+- src/main/resources/data/echo_abyss/worldgen/structure/ — 3 JSON
+- src/main/resources/data/echo_abyss/worldgen/structure_set/ — 2 JSON
+- src/main/resources/data/echo_abyss/worldgen/template_pool/ — 1 JSON
+- src/main/resources/data/minecraft/tags/block/mineable/ — 3 JSON
+- src/main/resources/fabric.mod.json — манифест мода
