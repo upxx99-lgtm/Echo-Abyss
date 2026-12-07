@@ -4,15 +4,12 @@
 		"Name": "echo_abyss:echo_stone"
 	},
 	"default_fluid": {
-		"Name": "minecraft:water",
-		"Properties": {
-			"level": "0"
-		}
+		"Name": "minecraft:air"
 	},
-	"disable_mob_generation": false,
+	"disable_mob_generation": true,
 	"legacy_random_source": true,
 	"noise": {
-		"height": 256,
+		"height": 128,
 		"min_y": 0,
 		"size_horizontal": 2,
 		"size_vertical": 1
@@ -21,7 +18,12 @@
 		"barrier": 0.0,
 		"continents": 0.0,
 		"depth": 0.0,
-		"erosion": 0.0,
+		"erosion": {
+			"type": "minecraft:cache_2d",
+			"argument": {
+				"type": "minecraft:end_islands"
+			}
+		},
 		"final_density": {
 			"type": "minecraft:squeeze",
 			"argument": {
@@ -54,14 +56,14 @@
 											"argument1": {
 												"type": "minecraft:y_clamped_gradient",
 												"from_value": 1.0,
-												"from_y": 184,
+												"from_y": 56,
 												"to_value": 0.0,
-												"to_y": 440
+												"to_y": 312
 											},
 											"argument2": {
 												"type": "minecraft:add",
 												"argument1": 23.4375,
-												"argument2": "minecraft:end/base_3d_noise"
+												"argument2": "minecraft:end/sloped_cheese"
 											}
 										}
 									}
@@ -84,7 +86,7 @@
 		"vein_toggle": 0.0
 	},
 	"ore_veins_enabled": false,
-	"sea_level": -64,
+	"sea_level": 0,
 	"spawn_target": [],
 	"surface_rule": {
 		"type": "minecraft:sequence",
@@ -94,11 +96,11 @@
 				"if_true": {
 					"type": "minecraft:vertical_gradient",
 					"false_at_and_above": {
-						"absolute": 96
+						"absolute": 48
 					},
 					"random_name": "echo_abyss:deep_echo_stone",
 					"true_at_and_below": {
-						"absolute": 80
+						"absolute": 38
 					}
 				},
 				"then_run": {

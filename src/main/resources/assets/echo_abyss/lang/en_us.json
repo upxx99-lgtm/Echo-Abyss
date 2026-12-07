@@ -59,5 +59,11 @@
 	"block.echo_abyss.echo_glow": "Glowing Echo Block",
 	"message.echo_abyss.ring": "Ring: %s of %s",
 	"message.echo_abyss.summon": "A guardian rises from the echo!",
-	"message.echo_abyss.compass.wrong_world": "The compass only works in the Echo dimension"
+	"message.echo_abyss.compass.wrong_world": "The compass only works in the Echo dimension",
+	"item.echo_abyss.bell_mace": "Echo Mace",
+	"item.echo_abyss.echo_dragon_spawn_egg": "Echo Dragon Spawn Egg",
+	"entity.echo_abyss.echo_dragon": "Echo Dragon",
+	"message.echo_abyss.dragon_blocks": "The dragon will not let you leave the island!",
+	"message.echo_abyss.gate_echo": "You step into the Echo side of the Abyss",
+	"message.echo_abyss.gate_bell": "You step into the Bell side of the Abyss"
 }

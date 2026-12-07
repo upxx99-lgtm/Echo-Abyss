@@ -18,6 +18,7 @@ public class EchoAbyss implements ModInitializer {
 		ModSounds.initialize();
 		ModParticles.initialize();
 		ModEntities.initialize();
+		AbyssRealm.initialize();
 		ModItems.initialize();
 		SoundWaves.initialize();
 		LootInjection.initialize();

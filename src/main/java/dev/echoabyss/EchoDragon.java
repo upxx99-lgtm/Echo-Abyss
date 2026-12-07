@@ -12,10 +12,7 @@ import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/**
- * The guardian of the central island: an Ender Dragon that also shoots sound waves.
- * Its wave hurts, stuns and blinds. Killing it opens the gate to the outer islands.
- */
+/** The guardian of the central island: an Ender Dragon that also shoots sound waves. */
 public class EchoDragon extends EnderDragon {
     private final ServerBossEvent bossEvent;
     private int blastCooldown = 100;
@@ -38,8 +35,8 @@ public class EchoDragon extends EnderDragon {
     }
 
     @Override
-    public void aiStep() {
-        super.aiStep();
+    public void tick() {
+        super.tick();
         if (!(this.level() instanceof ServerLevel level) || this.isDeadOrDying()) {
             return;
         }
@@ -52,7 +49,7 @@ public class EchoDragon extends EnderDragon {
         // below half health the dragon shoots twice as often
         this.blastCooldown = this.getHealth() < this.getMaxHealth() * 0.5F ? 45 : 90;
         Player target = level.getNearestPlayer(this, 60.0);
-        if (target != null && !target.isSpectator() && !target.isCreative() && this.hasLineOfSight(target)) {
+        if (target != null && !target.isSpectator() && !target.isCreative()) {
             SonicBlast.fire(level, this, target, 8.0F, true);
         }
     }

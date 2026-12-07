@@ -1,15 +1,9 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "key": {
-    "D": "minecraft:diamond",
-    "C": "echo_abyss:bell_crystal"
-  },
-  "pattern": [
-    "DDD",
-    "DCD",
-    "DDD"
-  ],
-  "result": {
-    "id": "echo_abyss:bell_upgrade_template"
-  }
+	"type": "minecraft:crafting_shapeless",
+	"ingredients": [
+		"minecraft:barrier"
+	],
+	"result": {
+		"id": "minecraft:barrier"
+	}
 }

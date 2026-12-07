@@ -4,6 +4,7 @@ import java.util.function.Function;
 
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -98,6 +99,11 @@ public final class ModItems {
 
 	public static final Item ECHO_COMPASS = register("echo_compass", DungeonCompassItem::new, new Item.Properties().stacksTo(1));
 
+	// ---- mace upgrade and the dragon egg ----
+	public static final Item BELL_MACE = register("bell_mace", BellMaceItem::new,
+		new Item.Properties().rarity(Rarity.EPIC).durability(900).component(DataComponents.ATTRIBUTE_MODIFIERS, BellMaceItem.attributes()));
+	public static final Item ECHO_DRAGON_SPAWN_EGG = register("echo_dragon_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntities.ECHO_DRAGON));
+
 	// ---- armor ----
 	public static final Item ECHO_HELMET = register("echo_helmet", Item::new,
 		new Item.Properties().humanoidArmor(EchoArmorMaterial.INSTANCE, ArmorType.HELMET)
@@ -149,6 +155,8 @@ public final class ModItems {
 			output.accept(ECHO_BLAZE_SPAWN_EGG);
 			output.accept(ECHO_GOLEM_SPAWN_EGG);
 			output.accept(ECHO_COMPASS);
+			output.accept(BELL_MACE);
+			output.accept(ECHO_DRAGON_SPAWN_EGG);
 		})
 		.build();
 

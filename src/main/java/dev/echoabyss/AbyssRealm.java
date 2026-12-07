@@ -1,6 +1,8 @@
 package dev.echoabyss;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -14,6 +16,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -23,10 +26,10 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Rules of the Echo Abyss dimension:
- * 1) the Echo Dragon lives on the central island; until it dies, nobody can leave the central area;
- * 2) when it dies, a glowing pad appears in the middle of the island; stand on it for 3 seconds
- *    to travel to the outer islands (sneak = bell side, otherwise echo side).
+ * Rules of the Echo Abyss dimension.
+ * The Echo Dragon lives on the central island; until it dies nobody can leave the central area.
+ * When it dies a glowing pad appears in the middle of the island. Stand on it for 3 seconds
+ * to travel to the outer islands (sneak for the bell side, otherwise the echo side).
  */
 public final class AbyssRealm {
     private static final ResourceKey<Level> ABYSS = ResourceKey.create(Registries.DIMENSION, EchoAbyss.id("echo_abyss"));
@@ -51,6 +54,16 @@ public final class AbyssRealm {
         }
     }
 
+    private static List<ServerPlayer> playersIn(ServerLevel level) {
+        List<ServerPlayer> result = new ArrayList<>();
+        for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
+            if (player.level() == level) {
+                result.add(player);
+            }
+        }
+        return result;
+    }
+
     private static BlockPos centerTop(ServerLevel level) {
         // the top block of the column at 0,0
         return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, BlockPos.ZERO).below();
@@ -64,20 +77,24 @@ public final class AbyssRealm {
     }
 
     private static void tick(ServerLevel level) {
-        if (!level.dimension().equals(ABYSS) || level.getGameTime() % 20 != 0 || level.players().isEmpty()) {
+        if (!level.dimension().equals(ABYSS) || level.getGameTime() % 20 != 0) {
+            return;
+        }
+        List<ServerPlayer> players = playersIn(level);
+        if (players.isEmpty()) {
             return;
         }
         if (isCleared(level)) {
-            gate(level);
+            gate(level, players);
         } else {
-            ensureDragon(level);
-            holdPlayers(level);
+            ensureDragon(level, players);
+            holdPlayers(level, players);
         }
     }
 
-    private static void ensureDragon(ServerLevel level) {
+    private static void ensureDragon(ServerLevel level, List<ServerPlayer> players) {
         boolean near = false;
-        for (ServerPlayer player : level.players()) {
+        for (ServerPlayer player : players) {
             if (Math.abs(player.getX()) < 250 && Math.abs(player.getZ()) < 250) {
                 near = true;
             }
@@ -89,11 +106,17 @@ public final class AbyssRealm {
         if (!level.getEntitiesOfClass(EchoDragon.class, box).isEmpty()) {
             return;
         }
-        ModEntities.ECHO_DRAGON.spawn(level, centerTop(level).above(40), EntitySpawnReason.EVENT);
+        Entity dragon = ModEntities.ECHO_DRAGON.create(level, EntitySpawnReason.TRIGGERED);
+        if (dragon == null) {
+            return;
+        }
+        BlockPos spot = centerTop(level).above(40);
+        dragon.setPos(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
+        level.addFreshEntity(dragon);
     }
 
-    private static void holdPlayers(ServerLevel level) {
-        for (ServerPlayer player : level.players()) {
+    private static void holdPlayers(ServerLevel level, List<ServerPlayer> players) {
+        for (ServerPlayer player : players) {
             if (player.isSpectator()) {
                 continue;
             }
@@ -117,10 +140,10 @@ public final class AbyssRealm {
         cleared = true;
     }
 
-    private static void gate(ServerLevel level) {
+    private static void gate(ServerLevel level, List<ServerPlayer> players) {
         BlockPos top = centerTop(level);
         level.sendParticles(ModParticles.ECHO_WISP, top.getX() + 0.5, top.getY() + 1.2, top.getZ() + 0.5, 12, 1.2, 0.6, 1.2, 0.02);
-        for (ServerPlayer player : level.players()) {
+        for (ServerPlayer player : players) {
             boolean onPad = Math.abs(player.getX() - (top.getX() + 0.5)) <= 2.5
                 && Math.abs(player.getZ() - (top.getZ() + 0.5)) <= 2.5
                 && player.getY() >= top.getY() + 0.9 && player.getY() <= top.getY() + 3.0;
@@ -142,8 +165,8 @@ public final class AbyssRealm {
         for (int i = 0; i < 64 && target == null; i++) {
             int x = sign * (1100 + (i % 8) * 80);
             int z = 1100 + (i / 8) * 80;
-            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-            if (y > -60) {
+            int y = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).getY();
+            if (y > 5) {
                 target = new Vec3(x + 0.5, y, z + 0.5);
             }
         }

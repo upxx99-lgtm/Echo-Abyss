@@ -59,5 +59,11 @@
 	"block.echo_abyss.echo_glow": "Сияющий эхо-блок",
 	"message.echo_abyss.ring": "Звон: %s из %s",
 	"message.echo_abyss.summon": "Из эха восстаёт страж!",
-	"message.echo_abyss.compass.wrong_world": "Компас работает только в измерении Эхо"
+	"message.echo_abyss.compass.wrong_world": "Компас работает только в измерении Эхо",
+	"item.echo_abyss.bell_mace": "Звонкая булава",
+	"item.echo_abyss.echo_dragon_spawn_egg": "Яйцо призыва: Эхо-дракон",
+	"entity.echo_abyss.echo_dragon": "Эхо-дракон",
+	"message.echo_abyss.dragon_blocks": "Дракон не отпускает тебя с острова!",
+	"message.echo_abyss.gate_echo": "Ты шагнул в Эхо-сторону Бездны",
+	"message.echo_abyss.gate_bell": "Ты шагнул в Колокольную сторону Бездны"
 }

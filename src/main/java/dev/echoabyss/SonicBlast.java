@@ -35,7 +35,7 @@ public final class SonicBlast {
             i++;
         }
         level.playSound((Player) null, from.x, from.y, from.z, ModSounds.ECHO_WAVE, SoundSource.HOSTILE, 2.0F, 0.8F);
-        target.hurtServer(level, level.damageSources().sonicBoom(source), damage);
+        target.hurtServer(level, level.damageSources().magic(), damage);
         stun(target, blind);
         SoundWaves.emit(level, target.position(), 10.0);
     }
