@@ -1,0 +1,53 @@
+{
+ "attributes": {
+  "minecraft:audio/background_music": {
+   "default": {
+    "max_delay": 24000,
+    "min_delay": 12000,
+    "sound": "minecraft:music.overworld.dripstone_caves"
+   }
+  },
+  "minecraft:visual/sky_color": "#7fe0d0",
+  "minecraft:visual/fog_color": "#12403a"
+ },
+ "carvers": [],
+ "downfall": 0.4,
+ "effects": {
+  "water_color": "#3fd0b0"
+ },
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [
+   "echo_abyss:echo_ore"
+  ],
+  [],
+  [],
+  [],
+  []
+ ],
+ "has_precipitation": true,
+ "spawn_costs": {},
+ "spawners": {
+  "ambient": [],
+  "axolotls": [],
+  "creature": [
+   {
+    "type": "echo_abyss:echo_golem",
+    "weight": 4,
+    "minCount": 1,
+    "maxCount": 1
+   }
+  ],
+  "misc": [],
+  "monster": [],
+  "underground_water_creature": [],
+  "water_ambient": [],
+  "water_creature": []
+ },
+ "temperature": 0.6
+}

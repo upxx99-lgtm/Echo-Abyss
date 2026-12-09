@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "echo_abyss:echo_golem_spawn_egg"
+  },
+  "title": {
+   "translate": "advancement.echo_abyss.village.title"
+  },
+  "description": {
+   "translate": "advancement.echo_abyss.village.desc"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:location",
+   "conditions": {
+    "player": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "location": {
+        "structures": "echo_abyss:echo_village"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "parent": "echo_abyss:enter"
+}

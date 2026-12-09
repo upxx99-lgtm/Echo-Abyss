@@ -1,0 +1,35 @@
+{
+ "display": {
+  "icon": {
+   "id": "echo_abyss:echo_purpur"
+  },
+  "title": {
+   "translate": "advancement.echo_abyss.ship.title"
+  },
+  "description": {
+   "translate": "advancement.echo_abyss.ship.desc"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:location",
+   "conditions": {
+    "player": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "location": {
+        "structures": "echo_abyss:echo_ship"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "parent": "echo_abyss:enter"
+}

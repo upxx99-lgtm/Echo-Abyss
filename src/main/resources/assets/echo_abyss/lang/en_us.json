@@ -92,5 +92,14 @@
  "advancement.echo_abyss.armor.title": "Ringing Head to Toe",
  "advancement.echo_abyss.armor.desc": "Collect a full set of Echo armor",
  "item.echo_abyss.echo_island_key": "Island Key",
- "message.echo_abyss.island_key": "The dragon is dead. The Island Key teleports you to the outer islands (sneak for the bell side)"
+ "message.echo_abyss.island_key": "The dragon is dead. The Island Key teleports you to the outer islands (sneak for the bell side)",
+ "advancement.echo_abyss.island_key.title": "Key to Far Islands",
+ "advancement.echo_abyss.island_key.desc": "Get the Island Key after defeating the dragon",
+ "advancement.echo_abyss.village.title": "Village in the Sky",
+ "advancement.echo_abyss.village.desc": "Find a village in the Echo Abyss",
+ "advancement.echo_abyss.ship.title": "Ship of Echoes",
+ "advancement.echo_abyss.ship.desc": "Find a floating echo ship",
+ "biome.echo_abyss.guardian_marches": "Guardian Marches",
+ "biome.echo_abyss.echo_glades": "Echo Glades",
+ "biome.echo_abyss.crystal_barrens": "Crystal Barrens"
 }

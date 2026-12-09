@@ -36,6 +36,7 @@ public abstract class MiniWarden extends Warden {
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        GuardDuels.tick(level, this);
 
         float health = this.getHealth();
         if (this.lastHealth < 0.0F) {

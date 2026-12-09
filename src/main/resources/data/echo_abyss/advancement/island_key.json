@@ -1,0 +1,29 @@
+{
+ "display": {
+  "icon": {
+   "id": "echo_abyss:echo_island_key"
+  },
+  "title": {
+   "translate": "advancement.echo_abyss.island_key.title"
+  },
+  "description": {
+   "translate": "advancement.echo_abyss.island_key.desc"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "echo_abyss:echo_island_key"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "echo_abyss:dragon"
+}

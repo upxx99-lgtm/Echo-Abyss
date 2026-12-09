@@ -9,4 +9,12 @@ public class EchoGolem extends IronGolem {
     public EchoGolem(EntityType<? extends IronGolem> type, Level level) {
         super(type, level);
     }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel && !this.isDeadOrDying()) {
+            GuardDuels.tick(serverLevel, this);
+        }
+    }
 }

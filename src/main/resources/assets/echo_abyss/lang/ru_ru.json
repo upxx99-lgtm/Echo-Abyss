@@ -92,5 +92,14 @@
  "advancement.echo_abyss.armor.title": "Звенящий с головы до ног",
  "advancement.echo_abyss.armor.desc": "Собери полный комплект эхо-брони",
  "item.echo_abyss.echo_island_key": "Ключ островов",
- "message.echo_abyss.island_key": "Дракон повержен. Ключ островов телепортирует к дальним островам (приседая — на сторону колокола)"
+ "message.echo_abyss.island_key": "Дракон повержен. Ключ островов телепортирует к дальним островам (приседая — на сторону колокола)",
+ "advancement.echo_abyss.island_key.title": "Ключ к далёким островам",
+ "advancement.echo_abyss.island_key.desc": "Получи ключ островов после победы над драконом",
+ "advancement.echo_abyss.village.title": "Деревня в небесах",
+ "advancement.echo_abyss.village.desc": "Найди деревню в Эхо-Бездне",
+ "advancement.echo_abyss.ship.title": "Корабль эха",
+ "advancement.echo_abyss.ship.desc": "Найди парящий эхо-корабль",
+ "biome.echo_abyss.guardian_marches": "Пограничье стражей",
+ "biome.echo_abyss.echo_glades": "Эхо-поляны",
+ "biome.echo_abyss.crystal_barrens": "Кристальные пустоши"
 }
