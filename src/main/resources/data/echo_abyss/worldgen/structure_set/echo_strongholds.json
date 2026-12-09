@@ -1,0 +1,14 @@
+{
+ "placement": {
+  "type": "minecraft:random_spread",
+  "salt": 88317211,
+  "separation": 12,
+  "spacing": 40
+ },
+ "structures": [
+  {
+   "structure": "echo_abyss:echo_stronghold",
+   "weight": 1
+  }
+ ]
+}

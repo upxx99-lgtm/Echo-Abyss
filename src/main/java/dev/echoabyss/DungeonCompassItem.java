@@ -41,22 +41,27 @@ public class DungeonCompassItem extends Item {
         }
         this.lastUse.put(user.getUUID(), now);
 
-        if (!serverLevel.dimension().equals(AbyssKeyItem.ABYSS)) {
+        boolean abyss = serverLevel.dimension().equals(AbyssKeyItem.ABYSS);
+        // in the overworld the compass finds the Echo stronghold (the portal room)
+        int spacing = abyss ? SPACING : 40;
+        int separation = abyss ? SEPARATION : 12;
+        int salt = abyss ? SALT : 88317211;
+        if (!abyss && !serverLevel.dimension().equals(Level.OVERWORLD)) {
             user.sendOverlayMessage(Component.translatable("message.echo_abyss.compass.wrong_world"));
             return InteractionResult.SUCCESS;
         }
 
         long seed = serverLevel.getSeed();
-        int regionX = Math.floorDiv(((int) Math.floor(user.getX())) >> 4, SPACING);
-        int regionZ = Math.floorDiv(((int) Math.floor(user.getZ())) >> 4, SPACING);
+        int regionX = Math.floorDiv(((int) Math.floor(user.getX())) >> 4, spacing);
+        int regionZ = Math.floorDiv(((int) Math.floor(user.getZ())) >> 4, spacing);
         double best = Double.MAX_VALUE;
         double bestDx = 0.0;
         double bestDz = 0.0;
         for (int rx = regionX - SEARCH_REGIONS; rx <= regionX + SEARCH_REGIONS; rx++) {
             for (int rz = regionZ - SEARCH_REGIONS; rz <= regionZ + SEARCH_REGIONS; rz++) {
-                Random random = new Random((long) rx * 341873128712L + (long) rz * 132897987541L + seed + (long) SALT);
-                int chunkX = rx * SPACING + random.nextInt(SPACING - SEPARATION);
-                int chunkZ = rz * SPACING + random.nextInt(SPACING - SEPARATION);
+                Random random = new Random((long) rx * 341873128712L + (long) rz * 132897987541L + seed + (long) salt);
+                int chunkX = rx * spacing + random.nextInt(spacing - separation);
+                int chunkZ = rz * spacing + random.nextInt(spacing - separation);
                 double dx = chunkX * 16.0 + 8.0 - user.getX();
                 double dz = chunkZ * 16.0 + 8.0 - user.getZ();
                 double distance = dx * dx + dz * dz;

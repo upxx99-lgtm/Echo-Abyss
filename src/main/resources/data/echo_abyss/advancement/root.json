@@ -1,0 +1,29 @@
+{
+ "display": {
+  "icon": {
+   "id": "echo_abyss:echo_shard"
+  },
+  "title": {
+   "translate": "advancement.echo_abyss.root.title"
+  },
+  "description": {
+   "translate": "advancement.echo_abyss.root.desc"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "background": "minecraft:gui/advancements/backgrounds/stone"
+ },
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "echo_abyss:echo_shard"
+     }
+    ]
+   }
+  }
+ }
+}

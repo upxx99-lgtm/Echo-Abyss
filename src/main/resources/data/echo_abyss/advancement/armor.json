@@ -1,0 +1,38 @@
+{
+ "display": {
+  "icon": {
+   "id": "echo_abyss:echo_chestplate"
+  },
+  "title": {
+   "translate": "advancement.echo_abyss.armor.title"
+  },
+  "description": {
+   "translate": "advancement.echo_abyss.armor.desc"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "echo_abyss:echo_helmet"
+     },
+     {
+      "items": "echo_abyss:echo_chestplate"
+     },
+     {
+      "items": "echo_abyss:echo_leggings"
+     },
+     {
+      "items": "echo_abyss:echo_boots"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "echo_abyss:enter"
+}

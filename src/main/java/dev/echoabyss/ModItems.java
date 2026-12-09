@@ -45,9 +45,11 @@ public final class ModItems {
 		p -> new WaveItem(p, 24.0, 0.0, 100, ModSounds.ECHO_FORK, 1.0F, ModEntities.ECHO_WARDEN),
 		new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 
-	public static final Item ECHO_BELL = register("echo_bell",
-		p -> new WaveItem(p, 12.0, 12.0, 40, ModSounds.ECHO_BELL, 1.0F, ModEntities.BELL_WARDEN),
+	public static final Item ECHO_BELL = register("echo_bell", EchoBellItem::new,
 		new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+
+	// Eye of Ender tuned by the Echo Bell; opens the Echo portal
+	public static final Item ECHO_EYE = register("echo_eye", EchoEyeItem::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
 	// Teleporter: has durability, every trip INTO the abyss costs 1. Repair with Echo Shards in an anvil.
 	public static final Item ECHO_KEY = register("echo_key", AbyssKeyItem::new,
@@ -80,6 +82,15 @@ public final class ModItems {
 		BlockBehaviour.Properties.of().strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
 	public static final Block ECHO_GLOW = registerBlock("echo_glow", Block::new,
 		BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.GLASS).lightLevel(state -> 14));
+
+	// ---- Echo portal (like the End portal in strongholds) ----
+	public static final Block ECHO_PORTAL_FRAME = registerBlock("echo_portal_frame", EchoPortalFrameBlock::new,
+		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.GLASS).lightLevel(state -> 1));
+	public static final Block ECHO_PORTAL = registerBlock("echo_portal", Block::new,
+		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.GLASS).lightLevel(state -> 15));
+	// sits on the towers around the dragon island; heals the dragon unless it is covered with wool
+	public static final Block ECHO_CRYSTAL = registerBlock("echo_crystal", Block::new,
+		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.AMETHYST).lightLevel(state -> 15));
 
 	// ---- tools ----
 	public static final Item ECHO_SWORD = register("echo_sword", Item::new, new Item.Properties().sword(ECHO_MATERIAL, 3.0F, -2.4F));
@@ -128,6 +139,9 @@ public final class ModItems {
 			output.accept(ECHO_KEY);
 			output.accept(TUNING_FORK);
 			output.accept(ECHO_BELL);
+			output.accept(ECHO_EYE);
+			output.accept(ECHO_PORTAL_FRAME);
+			output.accept(ECHO_CRYSTAL);
 			output.accept(BELL_CRYSTAL);
 			output.accept(ECHO_ORE);
 			output.accept(ECHO_SHARD);

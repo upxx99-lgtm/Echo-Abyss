@@ -52,34 +52,48 @@ public class AbyssKeyItem extends Item {
 		}
 		lastUse.put(player.getUUID(), now);
 
-		MinecraftServer server = from.getServer();
-
 		if (from.dimension().equals(ABYSS)) {
-			Origin origin = ORIGINS.get(player.getUUID());
-			ServerLevel target = origin != null ? server.getLevel(origin.level()) : null;
-			Vec3 pos;
-			if (target != null) {
-				pos = origin.pos();
-			} else {
-				target = server.overworld();
-				pos = Vec3.atCenterOf(target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.ZERO));
-			}
-			go(player, target, pos);
+			leaveAbyss(player);
 			return InteractionResult.SUCCESS;
 		}
 
-		ServerLevel abyss = server.getLevel(ABYSS);
-		if (abyss == null) {
+		if (server.getLevel(ABYSS) == null) {
 			EchoAbyss.LOGGER.warn("Echo Abyss dimension is not loaded (create a NEW world to test it).");
 			return InteractionResult.FAIL;
 		}
 		ItemStack stack = player.getItemInHand(hand);
 		stack.hurtAndBreak(1, player, hand);
-		ORIGINS.put(player.getUUID(), new Origin(from.dimension(), player.position()));
+		enterAbyss(player, player.position());
+		return InteractionResult.SUCCESS;
+	}
+
+	/** Sends the player into the Echo Abyss. returnPos is where they come back to later. */
+	public static boolean enterAbyss(ServerPlayer player, Vec3 returnPos) {
+		ServerLevel from = (ServerLevel) player.level();
+		ServerLevel abyss = from.getServer().getLevel(ABYSS);
+		if (abyss == null) {
+			return false;
+		}
+		ORIGINS.put(player.getUUID(), new Origin(from.dimension(), returnPos));
 		Vec3 spot = findSpot(abyss);
 		ensureGround(abyss, spot);
 		go(player, abyss, spot);
-		return InteractionResult.SUCCESS;
+		return true;
+	}
+
+	/** Sends the player back to where they came from (or to the overworld). */
+	public static void leaveAbyss(ServerPlayer player) {
+		MinecraftServer server = ((ServerLevel) player.level()).getServer();
+		Origin origin = ORIGINS.get(player.getUUID());
+		ServerLevel target = origin != null ? server.getLevel(origin.level()) : null;
+		Vec3 pos;
+		if (target != null) {
+			pos = origin.pos();
+		} else {
+			target = server.overworld();
+			pos = Vec3.atCenterOf(target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.ZERO));
+		}
+		go(player, target, pos);
 	}
 
 	/** Makes sure there is a floor under the arrival point and room to stand. */

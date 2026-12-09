@@ -42,6 +42,15 @@ public class EchoDragon extends EnderDragon {
         }
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 
+        // open Echo Crystals heal the dragon (cover them with wool to stop it)
+        if (this.tickCount % 10 == 0 && this.getHealth() < this.getMaxHealth()) {
+            net.minecraft.core.BlockPos crystal = EchoCrystals.nearestOpen(level, this.position(), 160.0);
+            if (crystal != null) {
+                this.heal(1.0F);
+                EchoCrystals.beam(level, crystal, this.position().add(0.0, 2.0, 0.0));
+            }
+        }
+
         this.blastCooldown--;
         if (this.blastCooldown > 0) {
             return;

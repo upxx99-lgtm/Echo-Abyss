@@ -22,6 +22,8 @@ public class EchoAbyss implements ModInitializer {
 		ModItems.initialize();
 		SoundWaves.initialize();
 		LootInjection.initialize();
+		EchoPortals.initialize();
+		BellMaceItem.registerHitEffects();
 		LOGGER.info("Echo Abyss loaded (stage 1: sound waves)");
 	}
 }

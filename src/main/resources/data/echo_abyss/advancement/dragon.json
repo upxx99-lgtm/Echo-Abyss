@@ -1,0 +1,33 @@
+{
+ "display": {
+  "icon": {
+   "id": "echo_abyss:echo_crystal"
+  },
+  "title": {
+   "translate": "advancement.echo_abyss.dragon.title"
+  },
+  "description": {
+   "translate": "advancement.echo_abyss.dragon.desc"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "echo_abyss:echo_dragon"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "parent": "echo_abyss:enter"
+}

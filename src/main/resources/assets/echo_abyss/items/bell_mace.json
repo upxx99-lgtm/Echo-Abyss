@@ -1,6 +1,12 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "echo_abyss:item/bell_mace"
-  }
+ "model": {
+  "type": "minecraft:model",
+  "model": "minecraft:item/mace",
+  "tints": [
+   {
+    "type": "minecraft:constant",
+    "value": -7347224
+   }
+  ]
+ }
 }

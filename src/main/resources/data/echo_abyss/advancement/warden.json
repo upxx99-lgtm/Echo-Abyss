@@ -1,0 +1,33 @@
+{
+ "display": {
+  "icon": {
+   "id": "echo_abyss:echo_warden_spawn_egg"
+  },
+  "title": {
+   "translate": "advancement.echo_abyss.warden.title"
+  },
+  "description": {
+   "translate": "advancement.echo_abyss.warden.desc"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true
+ },
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": [
+     {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+       "type": "echo_abyss:echo_warden"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "parent": "echo_abyss:enter"
+}

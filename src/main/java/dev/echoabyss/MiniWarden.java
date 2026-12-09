@@ -1,11 +1,8 @@
 package dev.echoabyss;
 
-import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -13,16 +10,14 @@ import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/** A weaker Warden that counts as a boss: it has a boss bar and its own sounds. Stats are set in ModEntities. */
+/** A weaker Warden that is a mini-boss (no boss bar) with its own sounds. Stats are set in ModEntities. */
 public abstract class MiniWarden extends Warden {
-    private final ServerBossEvent bossEvent;
     private float lastHealth = -1.0F;
     private boolean wasAggressive;
     private int ambientTimer = 80;
 
     public MiniWarden(EntityType<? extends Warden> type, Level level, BossEvent.BossBarColor color) {
         super(type, level);
-        this.bossEvent = new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), color, BossEvent.BossBarOverlay.PROGRESS);
     }
 
     protected abstract SoundEvent ambientSound();
@@ -39,21 +34,8 @@ public abstract class MiniWarden extends Warden {
     }
 
     @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        this.bossEvent.addPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        super.stopSeenByPlayer(player);
-        this.bossEvent.removePlayer(player);
-    }
-
-    @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
-        this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 
         float health = this.getHealth();
         if (this.lastHealth < 0.0F) {

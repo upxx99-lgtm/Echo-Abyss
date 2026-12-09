@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "eye=false": {
+   "model": "echo_abyss:block/echo_portal_frame"
+  },
+  "eye=true": {
+   "model": "echo_abyss:block/echo_portal_frame_eye"
+  }
+ }
+}

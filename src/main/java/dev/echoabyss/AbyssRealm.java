@@ -28,8 +28,11 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Rules of the Echo Abyss dimension.
  * The Echo Dragon lives on the central island; until it dies nobody can leave the central area.
- * When it dies a glowing pad appears in the middle of the island. Stand on it for 3 seconds
+ * Echo Crystals on towers heal it (see EchoCrystals).
+ * When it dies an exit portal opens in the middle of the island (takes you home),
+ * and a glowing pad appears 30 blocks south of it. Stand on the pad for 3 seconds
  * to travel to the outer islands (sneak for the bell side, otherwise the echo side).
+ * Free every crystal from wool to call the dragon back.
  */
 public final class AbyssRealm {
     private static final ResourceKey<Level> ABYSS = ResourceKey.create(Registries.DIMENSION, EchoAbyss.id("echo_abyss"));
@@ -45,6 +48,7 @@ public final class AbyssRealm {
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             cleared = false;
             GATE_TIMERS.clear();
+            EchoCrystals.reset();
         });
     }
 
@@ -69,8 +73,27 @@ public final class AbyssRealm {
         return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, BlockPos.ZERO).below();
     }
 
+    /** The top block of the outer-islands pad column (0, 30). */
+    private static BlockPos padTop(ServerLevel level) {
+        BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, new BlockPos(0, 0, 30)).below();
+        // no ground there (the island is smaller): use the height of the center instead
+        return top.getY() < 5 ? new BlockPos(0, centerTop(level).getY(), 30) : top;
+    }
+
+    /** The floor of the exit portal: below the center pillar if it was already built. */
+    private static BlockPos exitFloor(ServerLevel level) {
+        BlockPos pos = centerTop(level);
+        if (level.getBlockState(pos).is(ModItems.ECHO_GLOW) && level.getBlockState(pos.below()).is(ModItems.ECHO_PILLAR)) {
+            pos = pos.below();
+            while (level.getBlockState(pos).is(ModItems.ECHO_PILLAR)) {
+                pos = pos.below();
+            }
+        }
+        return pos;
+    }
+
     private static boolean isCleared(ServerLevel level) {
-        if (!cleared && level.getBlockState(centerTop(level)).is(ModItems.ECHO_GLOW)) {
+        if (!cleared && level.getBlockState(padTop(level)).is(ModItems.ECHO_GLOW)) {
             cleared = true;
         }
         return cleared;
@@ -86,7 +109,11 @@ public final class AbyssRealm {
         }
         if (isCleared(level)) {
             gate(level, players);
+            if (EchoCrystals.wantsRespawn(level)) {
+                reopenFight(level, players);
+            }
         } else {
+            EchoCrystals.crystals(level);
             ensureDragon(level, players);
             holdPlayers(level, players);
         }
@@ -128,20 +155,57 @@ public final class AbyssRealm {
         }
     }
 
-    /** Called when the dragon dies: builds the gate pad in the middle of the island. */
+    /** Called when the dragon dies: opens the exit portal and builds the outer-islands pad. */
     public static void onDragonDefeated(ServerLevel level) {
-        BlockPos top = centerTop(level);
+        setExitPortal(level, true);
+        BlockPos pad = padTop(level);
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
                 boolean center = dx == 0 && dz == 0;
-                level.setBlockAndUpdate(top.offset(dx, 0, dz), (center ? ModItems.ECHO_GLOW : ModItems.ECHO_BRICKS).defaultBlockState());
+                level.setBlockAndUpdate(pad.offset(dx, 0, dz), (center ? ModItems.ECHO_GLOW : ModItems.ECHO_BRICKS).defaultBlockState());
             }
         }
         cleared = true;
     }
 
+    /**
+     * The exit portal, like the one in the End: a brick bowl with a pillar in the middle.
+     * open = true fills the ring around the pillar with portal blocks, false empties it.
+     */
+    private static void setExitPortal(ServerLevel level, boolean open) {
+        BlockPos floor = exitFloor(level);
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                boolean edge = Math.abs(dx) == 2 || Math.abs(dz) == 2;
+                boolean center = dx == 0 && dz == 0;
+                level.setBlockAndUpdate(floor.offset(dx, 0, dz), ModItems.ECHO_BRICKS.defaultBlockState());
+                if (edge) {
+                    level.setBlockAndUpdate(floor.offset(dx, 1, dz), ModItems.ECHO_BRICKS.defaultBlockState());
+                } else if (!center) {
+                    level.setBlockAndUpdate(floor.offset(dx, 1, dz), (open ? ModItems.ECHO_PORTAL : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
+                }
+            }
+        }
+        for (int dy = 1; dy <= 3; dy++) {
+            level.setBlockAndUpdate(floor.above(dy), ModItems.ECHO_PILLAR.defaultBlockState());
+        }
+        level.setBlockAndUpdate(floor.above(4), ModItems.ECHO_GLOW.defaultBlockState());
+    }
+
+    /** All crystals were freed from wool: close the portals and let the dragon come back. */
+    private static void reopenFight(ServerLevel level, List<ServerPlayer> players) {
+        setExitPortal(level, false);
+        level.setBlockAndUpdate(padTop(level), ModItems.ECHO_BRICKS.defaultBlockState());
+        cleared = false;
+        for (ServerPlayer player : players) {
+            player.sendSystemMessage(Component.translatable("message.echo_abyss.dragon_returns"));
+        }
+        level.playSound((Player) null, 0.5, exitFloor(level).getY() + 5.0, 0.5, ModSounds.ECHO_PORTAL, SoundSource.HOSTILE, 4.0F, 0.5F);
+        ensureDragon(level, players);
+    }
+
     private static void gate(ServerLevel level, List<ServerPlayer> players) {
-        BlockPos top = centerTop(level);
+        BlockPos top = padTop(level);
         level.sendParticles(ModParticles.ECHO_WISP, top.getX() + 0.5, top.getY() + 1.2, top.getZ() + 0.5, 12, 1.2, 0.6, 1.2, 0.02);
         for (ServerPlayer player : players) {
             boolean onPad = Math.abs(player.getX() - (top.getX() + 0.5)) <= 2.5
