@@ -57,7 +57,7 @@ public class AbyssKeyItem extends Item {
 			return InteractionResult.SUCCESS;
 		}
 
-		if (server.getLevel(ABYSS) == null) {
+		if (from.getServer().getLevel(ABYSS) == null) {
 			EchoAbyss.LOGGER.warn("Echo Abyss dimension is not loaded (create a NEW world to test it).");
 			return InteractionResult.FAIL;
 		}
