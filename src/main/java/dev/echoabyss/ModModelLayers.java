@@ -9,6 +9,8 @@ public final class ModModelLayers {
     public static final ModelLayerLocation ECHO_BLAZE = new ModelLayerLocation(EchoAbyss.id("echo_blaze"), "main");
     public static final ModelLayerLocation ECHO_GOLEM = new ModelLayerLocation(EchoAbyss.id("echo_golem"), "main");
 
+    public static final ModelLayerLocation ECHO_DRAGON = new ModelLayerLocation(EchoAbyss.id("echo_dragon"), "main");
+
     private ModModelLayers() {
     }
 
@@ -17,5 +19,6 @@ public final class ModModelLayers {
         ModelLayerRegistry.registerModelLayer(BELL_WARDEN, MiniWardenModel::createBellLayer);
         ModelLayerRegistry.registerModelLayer(ECHO_BLAZE, EchoBlazeModel::createLayer);
         ModelLayerRegistry.registerModelLayer(ECHO_GOLEM, MiniWardenModel::createGolemLayer);
+        ModelLayerRegistry.registerModelLayer(ECHO_DRAGON, EchoDragonModel::createLayer);
     }
 }

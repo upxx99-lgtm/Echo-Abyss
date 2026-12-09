@@ -5,25 +5,11 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.particle.EndRodParticle;
-import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 
 public class EchoAbyssClient implements ClientModInitializer {
-    /** Uses the vanilla dragon renderer. It is created by name, so a wrong name can never break the build. */
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private static EntityRenderer<EnderDragon, ?> dragonRenderer(EntityRendererProvider.Context context) {
-        try {
-            Class<?> type = Class.forName("net.minecraft.client.renderer.entity.EnderDragonRenderer");
-            return (EntityRenderer<EnderDragon, ?>) type.getConstructor(EntityRendererProvider.Context.class).newInstance(context);
-        } catch (ReflectiveOperationException e) {
-            EchoAbyss.LOGGER.error("Could not create the dragon renderer", e);
-            return (EntityRenderer) new EchoBlazeRenderer(context);
-        }
-    }
-
     @Override
     public void onInitializeClient() {
         ModModelLayers.register();
@@ -45,8 +31,7 @@ public class EchoAbyssClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.BELL_WARDEN, bell);
         EntityRenderers.register(ModEntities.ECHO_BLAZE, EchoBlazeRenderer::new);
         EntityRenderers.register(ModEntities.ECHO_GOLEM, EchoGolemRenderer::new);
-        EntityRendererProvider<EnderDragon> dragon = EchoAbyssClient::dragonRenderer;
-        EntityRenderers.register(ModEntities.ECHO_DRAGON, dragon);
+        EntityRenderers.register(ModEntities.ECHO_DRAGON, EchoDragonRenderer::new);
 
         // the particles behave like end rod sparks, but use our own sprites
         ParticleProviderRegistry.getInstance().register(ModParticles.ECHO_SPARK, EndRodParticle.Provider::new);
