@@ -49,6 +49,8 @@ public final class ModItems {
 		new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
 	// Eye of Ender tuned by the Echo Bell; opens the Echo portal
+	public static final Item ECHO_ISLAND_KEY = register("echo_island_key", IslandKeyItem::new,
+		new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 	public static final Item ECHO_EYE = register("echo_eye", EchoEyeItem::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
 	// Teleporter: has durability, every trip INTO the abyss costs 1. Repair with Echo Shards in an anvil.
@@ -140,6 +142,7 @@ public final class ModItems {
 			output.accept(TUNING_FORK);
 			output.accept(ECHO_BELL);
 			output.accept(ECHO_EYE);
+			output.accept(ECHO_ISLAND_KEY);
 			output.accept(ECHO_PORTAL_FRAME);
 			output.accept(ECHO_CRYSTAL);
 			output.accept(BELL_CRYSTAL);

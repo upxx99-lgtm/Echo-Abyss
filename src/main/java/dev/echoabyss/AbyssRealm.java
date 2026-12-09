@@ -158,6 +158,15 @@ public final class AbyssRealm {
     /** Called when the dragon dies: opens the exit portal and builds the outer-islands pad. */
     public static void onDragonDefeated(ServerLevel level) {
         setExitPortal(level, true);
+        for (ServerPlayer player : level.players()) {
+            if (Math.hypot(player.getX(), player.getZ()) < 300.0) {
+                net.minecraft.world.item.ItemStack key = new net.minecraft.world.item.ItemStack(ModItems.ECHO_ISLAND_KEY);
+                if (!player.getInventory().add(key)) {
+                    player.drop(key, false);
+                }
+                player.sendSystemMessage(Component.translatable("message.echo_abyss.island_key"));
+            }
+        }
         BlockPos pad = padTop(level);
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
@@ -223,7 +232,7 @@ public final class AbyssRealm {
         }
     }
 
-    private static void travelToOuterIslands(ServerLevel level, ServerPlayer player, boolean echoSide) {
+    public static void travelToOuterIslands(ServerLevel level, ServerPlayer player, boolean echoSide) {
         int sign = echoSide ? 1 : -1;
         Vec3 target = null;
         for (int i = 0; i < 64 && target == null; i++) {

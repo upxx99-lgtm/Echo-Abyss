@@ -90,5 +90,7 @@
  "advancement.echo_abyss.dragon.title": "Конец эха",
  "advancement.echo_abyss.dragon.desc": "Победи Эхо-дракона",
  "advancement.echo_abyss.armor.title": "Звенящий с головы до ног",
- "advancement.echo_abyss.armor.desc": "Собери полный комплект эхо-брони"
+ "advancement.echo_abyss.armor.desc": "Собери полный комплект эхо-брони",
+ "item.echo_abyss.echo_island_key": "Ключ островов",
+ "message.echo_abyss.island_key": "Дракон повержен. Ключ островов телепортирует к дальним островам (приседая — на сторону колокола)"
 }

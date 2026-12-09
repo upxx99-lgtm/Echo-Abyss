@@ -90,5 +90,7 @@
  "advancement.echo_abyss.dragon.title": "End of the Echo",
  "advancement.echo_abyss.dragon.desc": "Defeat the Echo Dragon",
  "advancement.echo_abyss.armor.title": "Ringing Head to Toe",
- "advancement.echo_abyss.armor.desc": "Collect a full set of Echo armor"
+ "advancement.echo_abyss.armor.desc": "Collect a full set of Echo armor",
+ "item.echo_abyss.echo_island_key": "Island Key",
+ "message.echo_abyss.island_key": "The dragon is dead. The Island Key teleports you to the outer islands (sneak for the bell side)"
 }
