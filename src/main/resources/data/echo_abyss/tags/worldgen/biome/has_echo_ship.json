@@ -1,9 +1,10 @@
 {
  "values": [
-  "echo_abyss:echo_islands",
   "echo_abyss:guardian_marches",
   "echo_abyss:echo_glades",
   "echo_abyss:bell_islands",
-  "echo_abyss:crystal_barrens"
+  "echo_abyss:crystal_barrens",
+  "echo_abyss:echo_warden_lands",
+  "echo_abyss:bell_warden_lands"
  ]
 }

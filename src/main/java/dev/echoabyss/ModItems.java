@@ -87,12 +87,18 @@ public final class ModItems {
 
 	// ---- Echo portal (like the End portal in strongholds) ----
 	public static final Block ECHO_PORTAL_FRAME = registerBlock("echo_portal_frame", EchoPortalFrameBlock::new,
-		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.GLASS).lightLevel(state -> 1));
+		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.GLASS).lightLevel(state -> 1).noOcclusion());
 	public static final Block ECHO_PORTAL = registerBlock("echo_portal", Block::new,
 		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.GLASS).lightLevel(state -> 15));
 	// sits on the towers around the dragon island; heals the dragon unless it is covered with wool
 	public static final Block ECHO_CRYSTAL = registerBlock("echo_crystal", Block::new,
 		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.AMETHYST).lightLevel(state -> 15));
+
+	// dropped by the Echo Dragon (like the dragon head and egg in Ice and Fire)
+	public static final Block ECHO_DRAGON_EGG = registerBlock("echo_dragon_egg", Block::new,
+		BlockBehaviour.Properties.of().strength(3.0F, 9.0F).sound(SoundType.AMETHYST).lightLevel(state -> 6).noOcclusion());
+	public static final Block ECHO_DRAGON_HEAD = registerBlock("echo_dragon_head", Block::new,
+		BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.BONE_BLOCK).noOcclusion());
 
 	// ---- tools ----
 	public static final Item ECHO_SWORD = register("echo_sword", Item::new, new Item.Properties().sword(ECHO_MATERIAL, 3.0F, -2.4F));
@@ -145,6 +151,8 @@ public final class ModItems {
 			output.accept(ECHO_ISLAND_KEY);
 			output.accept(ECHO_PORTAL_FRAME);
 			output.accept(ECHO_CRYSTAL);
+			output.accept(ECHO_DRAGON_EGG);
+			output.accept(ECHO_DRAGON_HEAD);
 			output.accept(BELL_CRYSTAL);
 			output.accept(ECHO_ORE);
 			output.accept(ECHO_SHARD);

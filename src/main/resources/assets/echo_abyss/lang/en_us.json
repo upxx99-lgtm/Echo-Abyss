@@ -101,5 +101,11 @@
  "advancement.echo_abyss.ship.desc": "Find a floating echo ship",
  "biome.echo_abyss.guardian_marches": "Guardian Marches",
  "biome.echo_abyss.echo_glades": "Echo Glades",
- "biome.echo_abyss.crystal_barrens": "Crystal Barrens"
+ "biome.echo_abyss.crystal_barrens": "Crystal Barrens",
+ "block.echo_abyss.echo_dragon_egg": "Echo Dragon Egg",
+ "block.echo_abyss.echo_dragon_head": "Echo Dragon Head",
+ "item.echo_abyss.echo_dragon_egg": "Echo Dragon Egg",
+ "item.echo_abyss.echo_dragon_head": "Echo Dragon Head",
+ "biome.echo_abyss.echo_warden_lands": "Echo Warden Lands",
+ "biome.echo_abyss.bell_warden_lands": "Bell Warden Lands"
 }

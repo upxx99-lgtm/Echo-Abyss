@@ -43,8 +43,8 @@ public class DungeonCompassItem extends Item {
 
         boolean abyss = serverLevel.dimension().equals(AbyssKeyItem.ABYSS);
         // in the overworld the compass finds the Echo stronghold (the portal room)
-        int spacing = abyss ? SPACING : 40;
-        int separation = abyss ? SEPARATION : 12;
+        int spacing = abyss ? SPACING : 24;
+        int separation = abyss ? SEPARATION : 8;
         int salt = abyss ? SALT : 88317211;
         if (!abyss && !serverLevel.dimension().equals(Level.OVERWORLD)) {
             user.sendOverlayMessage(Component.translatable("message.echo_abyss.compass.wrong_world"));

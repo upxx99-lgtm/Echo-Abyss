@@ -72,9 +72,7 @@ public final class EchoCrystals {
             for (int y = base - 3; y <= top; y++) {
                 for (int dx = -1; dx <= 1; dx++) {
                     for (int dz = -1; dz <= 1; dz++) {
-                        boolean ring = (dx + dz) % 2 != 0 && y % 4 == 0;
-                        level.setBlockAndUpdate(new BlockPos(x + dx, y, z + dz),
-                            (ring ? ModItems.ECHO_GLOW : ModItems.ECHO_PILLAR).defaultBlockState());
+                        level.setBlockAndUpdate(new BlockPos(x + dx, y, z + dz), net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState());
                     }
                 }
             }

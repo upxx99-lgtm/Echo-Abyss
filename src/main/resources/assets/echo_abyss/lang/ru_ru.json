@@ -101,5 +101,11 @@
  "advancement.echo_abyss.ship.desc": "Найди парящий эхо-корабль",
  "biome.echo_abyss.guardian_marches": "Пограничье стражей",
  "biome.echo_abyss.echo_glades": "Эхо-поляны",
- "biome.echo_abyss.crystal_barrens": "Кристальные пустоши"
+ "biome.echo_abyss.crystal_barrens": "Кристальные пустоши",
+ "block.echo_abyss.echo_dragon_egg": "Яйцо Эхо-дракона",
+ "block.echo_abyss.echo_dragon_head": "Голова Эхо-дракона",
+ "item.echo_abyss.echo_dragon_egg": "Яйцо Эхо-дракона",
+ "item.echo_abyss.echo_dragon_head": "Голова Эхо-дракона",
+ "biome.echo_abyss.echo_warden_lands": "Земли Эхо-стража",
+ "biome.echo_abyss.bell_warden_lands": "Земли Звонкого стража"
 }

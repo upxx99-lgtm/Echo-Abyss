@@ -158,6 +158,13 @@ public final class AbyssRealm {
     /** Called when the dragon dies: opens the exit portal and builds the outer-islands pad. */
     public static void onDragonDefeated(ServerLevel level) {
         setExitPortal(level, true);
+        BlockPos eggPos = exitFloor(level).above(5);
+        if (level.getBlockState(eggPos).isAir()) {
+            level.setBlockAndUpdate(eggPos, ModItems.ECHO_DRAGON_EGG.defaultBlockState());
+        }
+        net.minecraft.world.entity.item.ItemEntity head = new net.minecraft.world.entity.item.ItemEntity(level, 0.5, eggPos.getY() + 1.0, 0.5,
+            new net.minecraft.world.item.ItemStack(ModItems.ECHO_DRAGON_HEAD));
+        level.addFreshEntity(head);
         for (ServerPlayer player : level.players()) {
             if (Math.hypot(player.getX(), player.getZ()) < 300.0) {
                 net.minecraft.world.item.ItemStack key = new net.minecraft.world.item.ItemStack(ModItems.ECHO_ISLAND_KEY);
