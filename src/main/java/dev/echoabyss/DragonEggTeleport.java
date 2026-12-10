@@ -20,7 +20,7 @@ public final class DragonEggTeleport {
             }
             if (level instanceof ServerLevel serverLevel && !player.isSpectator()) {
                 for (int i = 0; i < 60; i++) {
-                    BlockPos target = pos.offset(serverLevel.random.nextInt(31) - 15, serverLevel.random.nextInt(15) - 7, serverLevel.random.nextInt(31) - 15);
+                    BlockPos target = pos.offset(serverLevel.getRandom().nextInt(31) - 15, serverLevel.getRandom().nextInt(15) - 7, serverLevel.getRandom().nextInt(31) - 15);
                     if (serverLevel.getBlockState(target).isAir() && !target.equals(pos)) {
                         serverLevel.setBlockAndUpdate(target, ModItems.ECHO_DRAGON_EGG.defaultBlockState());
                         serverLevel.removeBlock(pos, false);
