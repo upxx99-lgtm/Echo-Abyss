@@ -107,5 +107,9 @@
  "item.echo_abyss.echo_dragon_egg": "Echo Dragon Egg",
  "item.echo_abyss.echo_dragon_head": "Echo Dragon Head",
  "biome.echo_abyss.echo_warden_lands": "Echo Warden Lands",
- "biome.echo_abyss.bell_warden_lands": "Bell Warden Lands"
+ "biome.echo_abyss.bell_warden_lands": "Bell Warden Lands",
+ "block.echo_abyss.echo_purpur_stairs": "Echo Purpur Stairs",
+ "block.echo_abyss.echo_purpur_slab": "Echo Purpur Slab",
+ "item.echo_abyss.echo_purpur_stairs": "Echo Purpur Stairs",
+ "item.echo_abyss.echo_purpur_slab": "Echo Purpur Slab"
 }

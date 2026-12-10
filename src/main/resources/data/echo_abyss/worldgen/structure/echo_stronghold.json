@@ -5,16 +5,11 @@
  "size": 1,
  "spawn_overrides": {},
  "start_height": {
-  "type": "minecraft:uniform",
-  "min_inclusive": {
-   "absolute": -20
-  },
-  "max_inclusive": {
-   "absolute": 20
-  }
+  "absolute": 0
  },
+ "project_start_to_heightmap": "WORLD_SURFACE_WG",
  "start_pool": "echo_abyss:stronghold",
- "step": "underground_structures",
- "terrain_adaptation": "none",
+ "step": "surface_structures",
+ "terrain_adaptation": "beard_thin",
  "use_expansion_hack": false
 }

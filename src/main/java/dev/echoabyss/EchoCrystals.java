@@ -61,23 +61,42 @@ public final class EchoCrystals {
     }
 
     private static void buildTowers(ServerLevel level) {
+        // like the End: obsidian cylinders of different thickness and height, a few with an iron cage
+        int[] radii = {3, 4, 2, 5, 3, 6, 2, 4};
         for (int i = 0; i < TOWERS; i++) {
             int x = towerX(i);
             int z = towerZ(i);
+            int r = radii[i];
             int base = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).getY();
             if (base < 5) {
                 base = 64;
             }
-            int top = base + 16 + (i % 4) * 6;
+            int top = base + 28 + (i % 4) * 9;
             for (int y = base - 3; y <= top; y++) {
-                for (int dx = -1; dx <= 1; dx++) {
-                    for (int dz = -1; dz <= 1; dz++) {
-                        level.setBlockAndUpdate(new BlockPos(x + dx, y, z + dz), net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState());
+                for (int dx = -r; dx <= r; dx++) {
+                    for (int dz = -r; dz <= r; dz++) {
+                        if (dx * dx + dz * dz <= r * r + r) {
+                            level.setBlockAndUpdate(new BlockPos(x + dx, y, z + dz), net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState());
+                        }
                     }
                 }
             }
+            level.setBlockAndUpdate(new BlockPos(x, top, z), net.minecraft.world.level.block.Blocks.BEDROCK.defaultBlockState());
             BlockPos crystal = new BlockPos(x, top + 1, z);
             level.setBlockAndUpdate(crystal, ModItems.ECHO_CRYSTAL.defaultBlockState());
+            if (i % 3 == 0) {
+                // iron cage around the crystal
+                for (int dy = 0; dy <= 3; dy++) {
+                    for (int dx = -2; dx <= 2; dx++) {
+                        for (int dz = -2; dz <= 2; dz++) {
+                            boolean wall = Math.abs(dx) == 2 || Math.abs(dz) == 2;
+                            if ((wall && dy <= 2) || dy == 3) {
+                                level.setBlockAndUpdate(crystal.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.IRON_BARS.defaultBlockState());
+                            }
+                        }
+                    }
+                }
+            }
             CRYSTALS.add(crystal);
         }
     }

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "echo_abyss:block/echo_purpur_slab"
+  },
+  "type=top": {
+   "model": "echo_abyss:block/echo_purpur_slab_top"
+  },
+  "type=double": {
+   "model": "echo_abyss:block/echo_purpur"
+  }
+ }
+}

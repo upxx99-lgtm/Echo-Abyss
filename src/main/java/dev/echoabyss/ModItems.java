@@ -78,6 +78,10 @@ public final class ModItems {
 	// building blocks for the dungeons (like purpur and end stone bricks in End cities)
 	public static final Block ECHO_PURPUR = registerBlock("echo_purpur", Block::new,
 		BlockBehaviour.Properties.of().strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+	public static final Block ECHO_PURPUR_STAIRS = registerBlock("echo_purpur_stairs", props -> new net.minecraft.world.level.block.StairBlock(ECHO_PURPUR.defaultBlockState(), props),
+		BlockBehaviour.Properties.of().strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+	public static final Block ECHO_PURPUR_SLAB = registerBlock("echo_purpur_slab", net.minecraft.world.level.block.SlabBlock::new,
+		BlockBehaviour.Properties.of().strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
 	public static final Block ECHO_BRICKS = registerBlock("echo_bricks", Block::new,
 		BlockBehaviour.Properties.of().strength(3.0F, 9.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
 	public static final Block ECHO_PILLAR = registerBlock("echo_pillar", RotatedPillarBlock::new,
@@ -89,7 +93,7 @@ public final class ModItems {
 	public static final Block ECHO_PORTAL_FRAME = registerBlock("echo_portal_frame", EchoPortalFrameBlock::new,
 		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.GLASS).lightLevel(state -> 1).noOcclusion());
 	public static final Block ECHO_PORTAL = registerBlock("echo_portal", Block::new,
-		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.GLASS).lightLevel(state -> 15));
+		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.GLASS).lightLevel(state -> 15).noOcclusion());
 	// sits on the towers around the dragon island; heals the dragon unless it is covered with wool
 	public static final Block ECHO_CRYSTAL = registerBlock("echo_crystal", Block::new,
 		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.AMETHYST).lightLevel(state -> 15));
@@ -151,6 +155,8 @@ public final class ModItems {
 			output.accept(ECHO_ISLAND_KEY);
 			output.accept(ECHO_PORTAL_FRAME);
 			output.accept(ECHO_CRYSTAL);
+			output.accept(ECHO_PURPUR_STAIRS);
+			output.accept(ECHO_PURPUR_SLAB);
 			output.accept(ECHO_DRAGON_EGG);
 			output.accept(ECHO_DRAGON_HEAD);
 			output.accept(BELL_CRYSTAL);

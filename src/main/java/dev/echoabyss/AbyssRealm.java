@@ -83,9 +83,9 @@ public final class AbyssRealm {
     /** The floor of the exit portal: below the center pillar if it was already built. */
     private static BlockPos exitFloor(ServerLevel level) {
         BlockPos pos = centerTop(level);
-        if (level.getBlockState(pos).is(ModItems.ECHO_GLOW) && level.getBlockState(pos.below()).is(ModItems.ECHO_PILLAR)) {
+        if (level.getBlockState(pos).is(ModItems.ECHO_GLOW) && level.getBlockState(pos.below()).is(net.minecraft.world.level.block.Blocks.BEDROCK)) {
             pos = pos.below();
-            while (level.getBlockState(pos).is(ModItems.ECHO_PILLAR)) {
+            while (level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.BEDROCK)) {
                 pos = pos.below();
             }
         }
@@ -113,6 +113,9 @@ public final class AbyssRealm {
                 reopenFight(level, players);
             }
         } else {
+            if (!level.getBlockState(exitFloor(level)).is(net.minecraft.world.level.block.Blocks.BEDROCK)) {
+                setExitPortal(level, false);
+            }
             EchoCrystals.crystals(level);
             ensureDragon(level, players);
             holdPlayers(level, players);
@@ -190,20 +193,21 @@ public final class AbyssRealm {
      */
     private static void setExitPortal(ServerLevel level, boolean open) {
         BlockPos floor = exitFloor(level);
+        net.minecraft.world.level.block.state.BlockState bedrock = net.minecraft.world.level.block.Blocks.BEDROCK.defaultBlockState();
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
                 boolean edge = Math.abs(dx) == 2 || Math.abs(dz) == 2;
                 boolean center = dx == 0 && dz == 0;
-                level.setBlockAndUpdate(floor.offset(dx, 0, dz), ModItems.ECHO_BRICKS.defaultBlockState());
+                level.setBlockAndUpdate(floor.offset(dx, 0, dz), bedrock);
                 if (edge) {
-                    level.setBlockAndUpdate(floor.offset(dx, 1, dz), ModItems.ECHO_BRICKS.defaultBlockState());
+                    level.setBlockAndUpdate(floor.offset(dx, 1, dz), bedrock);
                 } else if (!center) {
                     level.setBlockAndUpdate(floor.offset(dx, 1, dz), (open ? ModItems.ECHO_PORTAL : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
                 }
             }
         }
         for (int dy = 1; dy <= 3; dy++) {
-            level.setBlockAndUpdate(floor.above(dy), ModItems.ECHO_PILLAR.defaultBlockState());
+            level.setBlockAndUpdate(floor.above(dy), bedrock);
         }
         level.setBlockAndUpdate(floor.above(4), ModItems.ECHO_GLOW.defaultBlockState());
     }
@@ -246,7 +250,7 @@ public final class AbyssRealm {
             int x = sign * (1100 + (i % 8) * 80);
             int z = 1100 + (i / 8) * 80;
             int y = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).getY();
-            if (y > 5) {
+            if (y > 20) {
                 target = new Vec3(x + 0.5, y, z + 0.5);
             }
         }
@@ -254,12 +258,13 @@ public final class AbyssRealm {
             // no island found: make a small platform
             int x = sign * 1200;
             int z = 1200;
+            int platformY = Math.max(70, centerTop(level).getY());
             for (int dx = -2; dx <= 2; dx++) {
                 for (int dz = -2; dz <= 2; dz++) {
-                    level.setBlockAndUpdate(new BlockPos(x + dx, 79, z + dz), ModItems.ECHO_STONE.defaultBlockState());
+                    level.setBlockAndUpdate(new BlockPos(x + dx, platformY - 1, z + dz), ModItems.ECHO_STONE.defaultBlockState());
                 }
             }
-            target = new Vec3(x + 0.5, 80, z + 0.5);
+            target = new Vec3(x + 0.5, platformY, z + 0.5);
         }
         level.playSound((Player) null, player.getX(), player.getY(), player.getZ(), ModSounds.ECHO_PORTAL, SoundSource.PLAYERS, 1.0F, 1.0F);
         player.teleport(new TeleportTransition(level, target, Vec3.ZERO, player.getYRot(), player.getXRot(), TeleportTransition.DO_NOTHING));

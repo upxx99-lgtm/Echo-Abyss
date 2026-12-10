@@ -18,8 +18,8 @@ import net.minecraft.world.level.Level;
  * It uses the same spacing, separation and salt as data/echo_abyss/worldgen/structure_set/echo_ruins.json.
  */
 public class DungeonCompassItem extends Item {
-    private static final int SPACING = 12;
-    private static final int SEPARATION = 4;
+    private static final int SPACING = 20;
+    private static final int SEPARATION = 7;
     private static final int SALT = 1472951;
     private static final int SEARCH_REGIONS = 6;
 
@@ -43,8 +43,8 @@ public class DungeonCompassItem extends Item {
 
         boolean abyss = serverLevel.dimension().equals(AbyssKeyItem.ABYSS);
         // in the overworld the compass finds the Echo stronghold (the portal room)
-        int spacing = abyss ? SPACING : 24;
-        int separation = abyss ? SEPARATION : 8;
+        int spacing = abyss ? SPACING : 28;
+        int separation = abyss ? SEPARATION : 10;
         int salt = abyss ? SALT : 88317211;
         if (!abyss && !serverLevel.dimension().equals(Level.OVERWORLD)) {
             user.sendOverlayMessage(Component.translatable("message.echo_abyss.compass.wrong_world"));

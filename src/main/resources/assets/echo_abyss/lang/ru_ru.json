@@ -107,5 +107,9 @@
  "item.echo_abyss.echo_dragon_egg": "Яйцо Эхо-дракона",
  "item.echo_abyss.echo_dragon_head": "Голова Эхо-дракона",
  "biome.echo_abyss.echo_warden_lands": "Земли Эхо-стража",
- "biome.echo_abyss.bell_warden_lands": "Земли Звонкого стража"
+ "biome.echo_abyss.bell_warden_lands": "Земли Звонкого стража",
+ "block.echo_abyss.echo_purpur_stairs": "Ступени из эхо-пурпура",
+ "block.echo_abyss.echo_purpur_slab": "Плита из эхо-пурпура",
+ "item.echo_abyss.echo_purpur_stairs": "Ступени из эхо-пурпура",
+ "item.echo_abyss.echo_purpur_slab": "Плита из эхо-пурпура"
 }
