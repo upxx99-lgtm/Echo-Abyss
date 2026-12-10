@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "echo_abyss:bell_log",
+  "echo_abyss:echo_log",
+  "echo_abyss:bell_planks",
+  "echo_abyss:echo_planks"
+ ]
+}

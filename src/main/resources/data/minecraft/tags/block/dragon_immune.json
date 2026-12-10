@@ -13,6 +13,8 @@
   "echo_abyss:echo_portal",
   "echo_abyss:echo_crystal",
   "echo_abyss:echo_dragon_egg",
-  "echo_abyss:echo_dragon_head"
+  "echo_abyss:echo_dragon_head",
+  "echo_abyss:echo_purpur_stairs",
+  "echo_abyss:echo_purpur_slab"
  ]
 }

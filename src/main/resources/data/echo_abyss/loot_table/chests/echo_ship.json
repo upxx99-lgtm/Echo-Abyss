@@ -53,6 +53,25 @@
      "weight": 3
     }
    ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "echo_abyss:echo_armor_trim_smithing_template",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "echo_abyss:bell_armor_trim_smithing_template",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 4
+    }
+   ]
   }
  ]
 }

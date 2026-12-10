@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "echo_abyss:bell_log",
+  "echo_abyss:echo_log"
+ ]
+}

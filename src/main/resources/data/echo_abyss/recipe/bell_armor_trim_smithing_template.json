@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "key": {
+  "#": "minecraft:diamond",
+  "C": "echo_abyss:echo_stone",
+  "S": "echo_abyss:bell_armor_trim_smithing_template"
+ },
+ "pattern": [
+  "#S#",
+  "#C#",
+  "###"
+ ],
+ "result": {
+  "count": 2,
+  "id": "echo_abyss:bell_armor_trim_smithing_template"
+ }
+}
