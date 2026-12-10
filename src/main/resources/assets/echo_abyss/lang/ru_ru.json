@@ -111,5 +111,21 @@
  "block.echo_abyss.echo_purpur_stairs": "Ступени из эхо-пурпура",
  "block.echo_abyss.echo_purpur_slab": "Плита из эхо-пурпура",
  "item.echo_abyss.echo_purpur_stairs": "Ступени из эхо-пурпура",
- "item.echo_abyss.echo_purpur_slab": "Плита из эхо-пурпура"
+ "item.echo_abyss.echo_purpur_slab": "Плита из эхо-пурпура",
+ "item.echo_abyss.echo_armor_trim_smithing_template": "Кузнечный шаблон: Эхо",
+ "item.echo_abyss.bell_armor_trim_smithing_template": "Кузнечный шаблон: Колокол",
+ "trim_pattern.echo_abyss.echo": "Эхо-узор",
+ "trim_pattern.echo_abyss.bell": "Колокольный узор",
+ "block.echo_abyss.bell_log": "Колокольное бревно",
+ "block.echo_abyss.bell_planks": "Колокольные доски",
+ "block.echo_abyss.bell_leaves": "Колокольные листья",
+ "block.echo_abyss.echo_log": "Эхо-бревно",
+ "block.echo_abyss.echo_planks": "Эхо-доски",
+ "block.echo_abyss.echo_leaves": "Эхо-листья",
+ "item.echo_abyss.bell_log": "Колокольное бревно",
+ "item.echo_abyss.bell_planks": "Колокольные доски",
+ "item.echo_abyss.bell_leaves": "Колокольные листья",
+ "item.echo_abyss.echo_log": "Эхо-бревно",
+ "item.echo_abyss.echo_planks": "Эхо-доски",
+ "item.echo_abyss.echo_leaves": "Эхо-листья"
 }

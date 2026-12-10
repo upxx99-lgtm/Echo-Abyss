@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "echo_abyss:block/echo_log"
+  },
+  "axis=z": {
+   "model": "echo_abyss:block/echo_log_horizontal",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "echo_abyss:block/echo_log_horizontal",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

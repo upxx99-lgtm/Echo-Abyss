@@ -51,6 +51,8 @@ public final class ModItems {
 	// Eye of Ender tuned by the Echo Bell; opens the Echo portal
 	public static final Item ECHO_ISLAND_KEY = register("echo_island_key", IslandKeyItem::new,
 		new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+	public static final Item ECHO_TRIM_TEMPLATE = register("echo_armor_trim_smithing_template", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+	public static final Item BELL_TRIM_TEMPLATE = register("bell_armor_trim_smithing_template", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 	public static final Item ECHO_EYE = register("echo_eye", EchoEyeItem::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
 	// Teleporter: has durability, every trip INTO the abyss costs 1. Repair with Echo Shards in an anvil.
@@ -104,6 +106,19 @@ public final class ModItems {
 	public static final Block ECHO_DRAGON_HEAD = registerBlock("echo_dragon_head", Block::new,
 		BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.BONE_BLOCK).noOcclusion());
 
+	public static final Block BELL_LOG = registerBlock("bell_log", net.minecraft.world.level.block.RotatedPillarBlock::new,
+		BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD));
+	public static final Block BELL_PLANKS = registerBlock("bell_planks", Block::new,
+		BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.WOOD));
+	public static final Block BELL_LEAVES = registerBlock("bell_leaves", Block::new,
+		BlockBehaviour.Properties.of().strength(0.2F).sound(SoundType.GRASS));
+	public static final Block ECHO_LOG = registerBlock("echo_log", net.minecraft.world.level.block.RotatedPillarBlock::new,
+		BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD));
+	public static final Block ECHO_PLANKS = registerBlock("echo_planks", Block::new,
+		BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.WOOD));
+	public static final Block ECHO_LEAVES = registerBlock("echo_leaves", Block::new,
+		BlockBehaviour.Properties.of().strength(0.2F).sound(SoundType.GRASS));
+
 	// ---- tools ----
 	public static final Item ECHO_SWORD = register("echo_sword", Item::new, new Item.Properties().sword(ECHO_MATERIAL, 3.0F, -2.4F));
 	public static final Item ECHO_PICKAXE = register("echo_pickaxe", Item::new, new Item.Properties().pickaxe(ECHO_MATERIAL, 1.0F, -2.8F));
@@ -151,7 +166,15 @@ public final class ModItems {
 			output.accept(ECHO_KEY);
 			output.accept(TUNING_FORK);
 			output.accept(ECHO_BELL);
+			output.accept(BELL_LOG);
+			output.accept(BELL_PLANKS);
+			output.accept(BELL_LEAVES);
+			output.accept(ECHO_LOG);
+			output.accept(ECHO_PLANKS);
+			output.accept(ECHO_LEAVES);
 			output.accept(ECHO_EYE);
+			output.accept(ECHO_TRIM_TEMPLATE);
+			output.accept(BELL_TRIM_TEMPLATE);
 			output.accept(ECHO_ISLAND_KEY);
 			output.accept(ECHO_PORTAL_FRAME);
 			output.accept(ECHO_CRYSTAL);

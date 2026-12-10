@@ -26,6 +26,10 @@ public class EchoDragonModel extends EntityModel<FloaterRenderState> {
         return CubeListBuilder.create().texOffs(0, 0).addBox(x, y, z, w, h, d);
     }
 
+    private static CubeListBuilder boxPurple(float x, float y, float z, float w, float h, float d) {
+        return CubeListBuilder.create().texOffs(0, 300).addBox(x, y, z, w, h, d);
+    }
+
     public static LayerDefinition createLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
@@ -38,8 +42,8 @@ public class EchoDragonModel extends EntityModel<FloaterRenderState> {
         // head, jaw and horns
         PartDefinition head = root.addOrReplaceChild("head", box(-12.0F, -9.0F, -8.0F, 24.0F, 18.0F, 28.0F), PartPose.offset(0.0F, cy - 14.0F, 104.0F));
         head.addOrReplaceChild("jaw", box(-10.0F, 0.0F, 0.0F, 20.0F, 5.0F, 24.0F), PartPose.offset(0.0F, 7.0F, -4.0F));
-        head.addOrReplaceChild("horn_l", box(-2.0F, -14.0F, -2.0F, 4.0F, 14.0F, 4.0F), PartPose.offset(8.0F, -8.0F, -4.0F));
-        head.addOrReplaceChild("horn_r", box(-2.0F, -14.0F, -2.0F, 4.0F, 14.0F, 4.0F), PartPose.offset(-8.0F, -8.0F, -4.0F));
+        head.addOrReplaceChild("horn_l", boxPurple(-2.0F, -14.0F, -2.0F, 4.0F, 14.0F, 4.0F), PartPose.offset(8.0F, -8.0F, -4.0F));
+        head.addOrReplaceChild("horn_r", boxPurple(-2.0F, -14.0F, -2.0F, 4.0F, 14.0F, 4.0F), PartPose.offset(-8.0F, -8.0F, -4.0F));
         // tail toward -Z
         root.addOrReplaceChild("tail1", box(-10.0F, -10.0F, -12.0F, 20.0F, 20.0F, 24.0F), PartPose.offset(0.0F, cy, -60.0F));
         root.addOrReplaceChild("tail2", box(-8.0F, -8.0F, -12.0F, 16.0F, 16.0F, 24.0F), PartPose.offset(0.0F, cy, -84.0F));
@@ -52,9 +56,9 @@ public class EchoDragonModel extends EntityModel<FloaterRenderState> {
         root.addOrReplaceChild("leg_br", box(-6.0F, 0.0F, -6.0F, 12.0F, 24.0F, 12.0F), PartPose.offset(-14.0F, cy + 14.0F, -24.0F));
         // wings: an arm and a thin membrane trailing behind it
         PartDefinition left = root.addOrReplaceChild("left_wing", box(0.0F, -3.0F, -4.0F, 110.0F, 6.0F, 8.0F), PartPose.offset(18.0F, cy - 10.0F, 20.0F));
-        left.addOrReplaceChild("membrane", box(4.0F, -1.0F, -44.0F, 106.0F, 2.0F, 40.0F), PartPose.ZERO);
+        left.addOrReplaceChild("membrane", boxPurple(4.0F, -1.0F, -44.0F, 106.0F, 2.0F, 40.0F), PartPose.ZERO);
         PartDefinition right = root.addOrReplaceChild("right_wing", box(-110.0F, -3.0F, -4.0F, 110.0F, 6.0F, 8.0F), PartPose.offset(-18.0F, cy - 10.0F, 20.0F));
-        right.addOrReplaceChild("membrane", box(-106.0F, -1.0F, -44.0F, 106.0F, 2.0F, 40.0F), PartPose.ZERO);
+        right.addOrReplaceChild("membrane", boxPurple(-106.0F, -1.0F, -44.0F, 106.0F, 2.0F, 40.0F), PartPose.ZERO);
         return LayerDefinition.create(mesh, 512, 512);
     }
 

@@ -111,5 +111,21 @@
  "block.echo_abyss.echo_purpur_stairs": "Echo Purpur Stairs",
  "block.echo_abyss.echo_purpur_slab": "Echo Purpur Slab",
  "item.echo_abyss.echo_purpur_stairs": "Echo Purpur Stairs",
- "item.echo_abyss.echo_purpur_slab": "Echo Purpur Slab"
+ "item.echo_abyss.echo_purpur_slab": "Echo Purpur Slab",
+ "item.echo_abyss.echo_armor_trim_smithing_template": "Smithing Template: Echo",
+ "item.echo_abyss.bell_armor_trim_smithing_template": "Smithing Template: Bell",
+ "trim_pattern.echo_abyss.echo": "Echo Trim",
+ "trim_pattern.echo_abyss.bell": "Bell Trim",
+ "block.echo_abyss.bell_log": "Bell Log",
+ "block.echo_abyss.bell_planks": "Bell Planks",
+ "block.echo_abyss.bell_leaves": "Bell Leaves",
+ "block.echo_abyss.echo_log": "Echo Log",
+ "block.echo_abyss.echo_planks": "Echo Planks",
+ "block.echo_abyss.echo_leaves": "Echo Leaves",
+ "item.echo_abyss.bell_log": "Bell Log",
+ "item.echo_abyss.bell_planks": "Bell Planks",
+ "item.echo_abyss.bell_leaves": "Bell Leaves",
+ "item.echo_abyss.echo_log": "Echo Log",
+ "item.echo_abyss.echo_planks": "Echo Planks",
+ "item.echo_abyss.echo_leaves": "Echo Leaves"
 }
