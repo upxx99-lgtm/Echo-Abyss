@@ -27,7 +27,9 @@
   ],
   [],
   [],
-  [],
+  [
+   "echo_abyss:echo_tree"
+  ],
   []
  ],
  "has_precipitation": true,
