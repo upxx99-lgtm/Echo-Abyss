@@ -22,7 +22,7 @@
       "condition": "minecraft:entity_properties",
       "entity": "this",
       "predicate": {
-       "location": {
+       "minecraft:location": {
         "structures": "echo_abyss:echo_village"
        }
       }

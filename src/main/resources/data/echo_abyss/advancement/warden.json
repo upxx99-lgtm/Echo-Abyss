@@ -22,7 +22,7 @@
       "condition": "minecraft:entity_properties",
       "entity": "this",
       "predicate": {
-       "type": "echo_abyss:echo_warden"
+       "minecraft:entity_type": "echo_abyss:echo_warden"
       }
      }
     ]

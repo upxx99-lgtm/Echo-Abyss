@@ -37,7 +37,6 @@ public class EchoVillager extends Villager {
                 }
                 case "echo_scholar" -> {
                     add(offers, Items.EMERALD, 1, new ItemStack(Items.BOOK, 3), 16, 2);
-                    add(offers, Items.EMERALD, 8, new ItemStack(ModItems.ECHO_COMPASS, 1), 4, 15);
                     add(offers, Items.EMERALD, 5, new ItemStack(Items.BOOKSHELF, 1), 8, 10);
                 }
                 case "echo_smith" -> {

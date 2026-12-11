@@ -135,7 +135,6 @@ public final class ModItems {
 	public static final Item ECHO_BLAZE_SPAWN_EGG = register("echo_blaze_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntities.ECHO_BLAZE));
 	public static final Item ECHO_GOLEM_SPAWN_EGG = register("echo_golem_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(ModEntities.ECHO_GOLEM));
 
-	public static final Item ECHO_COMPASS = register("echo_compass", DungeonCompassItem::new, new Item.Properties().stacksTo(1));
 
 	// ---- mace upgrade and the dragon egg ----
 	public static final Item BELL_MACE = register("bell_mace", BellMaceItem::new,
@@ -208,7 +207,6 @@ public final class ModItems {
 			output.accept(BELL_WARDEN_SPAWN_EGG);
 			output.accept(ECHO_BLAZE_SPAWN_EGG);
 			output.accept(ECHO_GOLEM_SPAWN_EGG);
-			output.accept(ECHO_COMPASS);
 			output.accept(BELL_MACE);
 			output.accept(ECHO_DRAGON_SPAWN_EGG);
 		})

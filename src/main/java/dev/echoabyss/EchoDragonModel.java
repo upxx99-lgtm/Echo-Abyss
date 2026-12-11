@@ -59,6 +59,17 @@ public class EchoDragonModel extends EntityModel<FloaterRenderState> {
         left.addOrReplaceChild("membrane", boxPurple(4.0F, -1.0F, -44.0F, 106.0F, 2.0F, 40.0F), PartPose.ZERO);
         PartDefinition right = root.addOrReplaceChild("right_wing", box(-110.0F, -3.0F, -4.0F, 110.0F, 6.0F, 8.0F), PartPose.offset(-18.0F, cy - 10.0F, 20.0F));
         right.addOrReplaceChild("membrane", boxPurple(-106.0F, -1.0F, -44.0F, 106.0F, 2.0F, 40.0F), PartPose.ZERO);
+        root.addOrReplaceChild("spine0", boxPurple(-2.0F, -8.0F, -3.0F, 4.0F, 8.0F, 6.0F), PartPose.offset(0.0F, cy - 14F, 36F));
+        root.addOrReplaceChild("spine1", boxPurple(-2.0F, -8.0F, -3.0F, 4.0F, 8.0F, 6.0F), PartPose.offset(0.0F, cy - 14F, 16F));
+        root.addOrReplaceChild("spine2", boxPurple(-2.0F, -8.0F, -3.0F, 4.0F, 8.0F, 6.0F), PartPose.offset(0.0F, cy - 14F, -4F));
+        root.addOrReplaceChild("spine3", boxPurple(-2.0F, -8.0F, -3.0F, 4.0F, 8.0F, 6.0F), PartPose.offset(0.0F, cy - 14F, -24F));
+        root.addOrReplaceChild("spine4", boxPurple(-2.0F, -8.0F, -3.0F, 4.0F, 8.0F, 6.0F), PartPose.offset(0.0F, cy - 14F, -44F));
+        root.addOrReplaceChild("spine5", boxPurple(-2.0F, -8.0F, -3.0F, 4.0F, 8.0F, 6.0F), PartPose.offset(0.0F, cy - 10F, -60F));
+        root.addOrReplaceChild("spine6", boxPurple(-2.0F, -8.0F, -3.0F, 4.0F, 8.0F, 6.0F), PartPose.offset(0.0F, cy - 8F, -84F));
+        root.addOrReplaceChild("spine7", boxPurple(-2.0F, -8.0F, -3.0F, 4.0F, 8.0F, 6.0F), PartPose.offset(0.0F, cy - 6F, -108F));
+        root.addOrReplaceChild("spine8", boxPurple(-2.0F, -8.0F, -3.0F, 4.0F, 8.0F, 6.0F), PartPose.offset(0.0F, cy - 12F, 56F));
+        root.addOrReplaceChild("spine9", boxPurple(-2.0F, -8.0F, -3.0F, 4.0F, 8.0F, 6.0F), PartPose.offset(0.0F, cy - 14F, 72F));
+        root.addOrReplaceChild("spine10", boxPurple(-2.0F, -8.0F, -3.0F, 4.0F, 8.0F, 6.0F), PartPose.offset(0.0F, cy - 16F, 88F));
         return LayerDefinition.create(mesh, 512, 512);
     }
 

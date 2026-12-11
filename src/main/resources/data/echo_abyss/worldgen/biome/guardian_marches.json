@@ -1,68 +1,55 @@
 {
- "attributes": {
-  "minecraft:audio/background_music": {
-   "default": {
-    "max_delay": 24000,
-    "min_delay": 12000,
-    "sound": "minecraft:music.overworld.dripstone_caves"
-   }
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.dripstone_caves"
+      }
+    },
+    "minecraft:visual/sky_color": "#b8465a",
+    "minecraft:visual/fog_color": "#2a0f18"
   },
-  "minecraft:visual/sky_color": "#b8465a",
-  "minecraft:visual/fog_color": "#2a0f18"
- },
- "carvers": [],
- "downfall": 0.4,
- "effects": {
-  "water_color": "#8a2f4a"
- },
- "features": [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [
-   "echo_abyss:echo_ore"
+  "carvers": [],
+  "downfall": 0.4,
+  "effects": {
+    "water_color": "#8a2f4a"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "echo_abyss:echo_ore"
+    ],
+    [],
+    [],
+    [
+      "echo_abyss:echo_tree"
+    ],
+    []
   ],
-  [],
-  [],
-  [
-   "echo_abyss:echo_tree"
-  ],
-  []
- ],
- "has_precipitation": false,
- "spawn_costs": {},
- "spawners": {
-  "ambient": [],
-  "axolotls": [],
-  "creature": [
-   {
-    "type": "echo_abyss:echo_golem",
-    "weight": 8,
-    "minCount": 1,
-    "maxCount": 2
-   }
-  ],
-  "misc": [],
-  "monster": [
-   {
-    "type": "echo_abyss:echo_warden",
-    "weight": 3,
-    "minCount": 1,
-    "maxCount": 1
-   },
-   {
-    "type": "echo_abyss:bell_warden",
-    "weight": 3,
-    "minCount": 1,
-    "maxCount": 1
-   }
-  ],
-  "underground_water_creature": [],
-  "water_ambient": [],
-  "water_creature": []
- },
- "temperature": 0.9
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "echo_abyss:echo_golem",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.9
 }

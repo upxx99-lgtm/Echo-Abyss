@@ -62,6 +62,18 @@ public class MiniWardenModel extends EntityModel<MiniWardenRenderState> {
 		PartDefinition p_left_leg = root.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(96, 0).addBox(-3F, 0F, -3F, 6F, 18F, 6F), PartPose.offsetAndRotation(5F, 6F, 0F, 0F, 0F, 0F));
 		PartDefinition p_right_leg = root.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0, 26).addBox(-3F, 0F, -3F, 6F, 18F, 6F), PartPose.offsetAndRotation(-5F, 6F, 0F, 0F, 0F, 0F));
 		PartDefinition p_back_bell = p_body.addOrReplaceChild("back_bell", CubeListBuilder.create().texOffs(32, 50).addBox(-5F, 4F, 4F, 10F, 10F, 4F), PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F));
+		p_body.addOrReplaceChild("float_bell0", CubeListBuilder.create().texOffs(24, 80).addBox(-2F, 0F, -2F, 4F, 5F, 4F), PartPose.offset(20F, -6F, 0F));
+		p_body.addOrReplaceChild("float_rim0", CubeListBuilder.create().texOffs(44, 80).addBox(-3F, 5F, -3F, 6F, 2F, 6F), PartPose.offset(20F, -6F, 0F));
+		p_body.addOrReplaceChild("float_bell1", CubeListBuilder.create().texOffs(24, 80).addBox(-2F, 0F, -2F, 4F, 5F, 4F), PartPose.offset(-20F, -6F, 0F));
+		p_body.addOrReplaceChild("float_rim1", CubeListBuilder.create().texOffs(44, 80).addBox(-3F, 5F, -3F, 6F, 2F, 6F), PartPose.offset(-20F, -6F, 0F));
+		p_body.addOrReplaceChild("float_bell2", CubeListBuilder.create().texOffs(24, 80).addBox(-2F, 0F, -2F, 4F, 5F, 4F), PartPose.offset(18F, 12F, 0F));
+		p_body.addOrReplaceChild("float_rim2", CubeListBuilder.create().texOffs(44, 80).addBox(-3F, 5F, -3F, 6F, 2F, 6F), PartPose.offset(18F, 12F, 0F));
+		p_body.addOrReplaceChild("float_bell3", CubeListBuilder.create().texOffs(24, 80).addBox(-2F, 0F, -2F, 4F, 5F, 4F), PartPose.offset(-18F, 12F, 0F));
+		p_body.addOrReplaceChild("float_rim3", CubeListBuilder.create().texOffs(44, 80).addBox(-3F, 5F, -3F, 6F, 2F, 6F), PartPose.offset(-18F, 12F, 0F));
+		p_head.addOrReplaceChild("horn_l", CubeListBuilder.create().texOffs(0, 80).addBox(0F, -9F, -1F, 4F, 3F, 2F), PartPose.offset(6F, 0F, 0F));
+		p_head.addOrReplaceChild("horn_l_tip", CubeListBuilder.create().texOffs(14, 80).addBox(0F, -14F, -1F, 2F, 5F, 2F), PartPose.offset(8F, 0F, 0F));
+		p_head.addOrReplaceChild("horn_r", CubeListBuilder.create().texOffs(0, 80).addBox(0F, -9F, -1F, 4F, 3F, 2F), PartPose.offset(-10F, 0F, 0F));
+		p_head.addOrReplaceChild("horn_r_tip", CubeListBuilder.create().texOffs(14, 80).addBox(2F, -14F, -1F, 2F, 5F, 2F), PartPose.offset(-10F, 0F, 0F));
         return LayerDefinition.create(mesh, 128, 128);
     }
 
