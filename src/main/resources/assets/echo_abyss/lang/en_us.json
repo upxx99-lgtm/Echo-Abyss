@@ -127,5 +127,11 @@
  "item.echo_abyss.bell_leaves": "Bell Leaves",
  "item.echo_abyss.echo_log": "Echo Log",
  "item.echo_abyss.echo_planks": "Echo Planks",
- "item.echo_abyss.echo_leaves": "Echo Leaves"
+ "item.echo_abyss.echo_leaves": "Echo Leaves",
+ "entity.echo_abyss.echo_monk": "Echo Monk",
+ "entity.echo_abyss.bell_priest": "Bell Priest",
+ "entity.echo_abyss.echo_scholar": "Resonant Scholar",
+ "entity.echo_abyss.echo_smith": "Echo Smith",
+ "entity.echo_abyss.spiritualist": "Spiritualist",
+ "entity.echo_abyss.echo_keeper": "Keeper of the Abyss"
 }

@@ -32,6 +32,19 @@ public class EchoAbyssClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.ECHO_BLAZE, EchoBlazeRenderer::new);
         EntityRenderers.register(ModEntities.ECHO_GOLEM, EchoGolemRenderer::new);
         EntityRenderers.register(ModEntities.ECHO_DRAGON, EchoDragonRenderer::new);
+        EntityRendererProvider<net.minecraft.world.entity.npc.villager.Villager> v_echo_monk = context -> new EchoVillagerRenderer(context, "echo_monk");
+        EntityRenderers.register(ModEntities.ECHO_MONK, v_echo_monk);
+        EntityRendererProvider<net.minecraft.world.entity.npc.villager.Villager> v_bell_priest = context -> new EchoVillagerRenderer(context, "bell_priest");
+        EntityRenderers.register(ModEntities.BELL_PRIEST, v_bell_priest);
+        EntityRendererProvider<net.minecraft.world.entity.npc.villager.Villager> v_echo_scholar = context -> new EchoVillagerRenderer(context, "echo_scholar");
+        EntityRenderers.register(ModEntities.ECHO_SCHOLAR, v_echo_scholar);
+        EntityRendererProvider<net.minecraft.world.entity.npc.villager.Villager> v_echo_smith = context -> new EchoVillagerRenderer(context, "echo_smith");
+        EntityRenderers.register(ModEntities.ECHO_SMITH, v_echo_smith);
+        EntityRendererProvider<net.minecraft.world.entity.npc.villager.Villager> v_spiritualist = context -> new EchoVillagerRenderer(context, "spiritualist");
+        EntityRenderers.register(ModEntities.SPIRITUALIST, v_spiritualist);
+        EntityRendererProvider<net.minecraft.world.entity.npc.villager.Villager> v_echo_keeper = context -> new EchoVillagerRenderer(context, "echo_keeper");
+        EntityRenderers.register(ModEntities.ECHO_KEEPER, v_echo_keeper);
+
 
         // the particles behave like end rod sparks, but use our own sprites
         ParticleProviderRegistry.getInstance().register(ModParticles.ECHO_SPARK, EndRodParticle.Provider::new);

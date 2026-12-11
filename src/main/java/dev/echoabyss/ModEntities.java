@@ -48,12 +48,55 @@ public final class ModEntities {
         .clientTrackingRange(10)
         .build(ECHO_DRAGON_KEY);
 
+    public static final ResourceKey<EntityType<?>> ECHO_MONK_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_monk"));
+    public static final EntityType<EchoVillager> ECHO_MONK = EntityType.Builder.of(EchoVillager::new, MobCategory.MISC)
+        .sized(0.6F, 1.95F)
+        .clientTrackingRange(10)
+        .build(ECHO_MONK_KEY);
+    public static final ResourceKey<EntityType<?>> BELL_PRIEST_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("bell_priest"));
+    public static final EntityType<EchoVillager> BELL_PRIEST = EntityType.Builder.of(EchoVillager::new, MobCategory.MISC)
+        .sized(0.6F, 1.95F)
+        .clientTrackingRange(10)
+        .build(BELL_PRIEST_KEY);
+    public static final ResourceKey<EntityType<?>> ECHO_SCHOLAR_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_scholar"));
+    public static final EntityType<EchoVillager> ECHO_SCHOLAR = EntityType.Builder.of(EchoVillager::new, MobCategory.MISC)
+        .sized(0.6F, 1.95F)
+        .clientTrackingRange(10)
+        .build(ECHO_SCHOLAR_KEY);
+    public static final ResourceKey<EntityType<?>> ECHO_SMITH_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_smith"));
+    public static final EntityType<EchoVillager> ECHO_SMITH = EntityType.Builder.of(EchoVillager::new, MobCategory.MISC)
+        .sized(0.6F, 1.95F)
+        .clientTrackingRange(10)
+        .build(ECHO_SMITH_KEY);
+    public static final ResourceKey<EntityType<?>> SPIRITUALIST_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("spiritualist"));
+    public static final EntityType<EchoVillager> SPIRITUALIST = EntityType.Builder.of(EchoVillager::new, MobCategory.MISC)
+        .sized(0.6F, 1.95F)
+        .clientTrackingRange(10)
+        .build(SPIRITUALIST_KEY);
+    public static final ResourceKey<EntityType<?>> ECHO_KEEPER_KEY = ResourceKey.create(Registries.ENTITY_TYPE, EchoAbyss.id("echo_keeper"));
+    public static final EntityType<EchoVillager> ECHO_KEEPER = EntityType.Builder.of(EchoVillager::new, MobCategory.MISC)
+        .sized(0.6F, 1.95F)
+        .clientTrackingRange(10)
+        .build(ECHO_KEEPER_KEY);
+
     static {
         Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_WARDEN_KEY, ECHO_WARDEN);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, BELL_WARDEN_KEY, BELL_WARDEN);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_BLAZE_KEY, ECHO_BLAZE);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_GOLEM_KEY, ECHO_GOLEM);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_DRAGON_KEY, ECHO_DRAGON);
+        Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_MONK_KEY, ECHO_MONK);
+        FabricDefaultAttributeRegistry.register(ECHO_MONK, net.minecraft.world.entity.npc.villager.Villager.createAttributes());
+        Registry.register(BuiltInRegistries.ENTITY_TYPE, BELL_PRIEST_KEY, BELL_PRIEST);
+        FabricDefaultAttributeRegistry.register(BELL_PRIEST, net.minecraft.world.entity.npc.villager.Villager.createAttributes());
+        Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_SCHOLAR_KEY, ECHO_SCHOLAR);
+        FabricDefaultAttributeRegistry.register(ECHO_SCHOLAR, net.minecraft.world.entity.npc.villager.Villager.createAttributes());
+        Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_SMITH_KEY, ECHO_SMITH);
+        FabricDefaultAttributeRegistry.register(ECHO_SMITH, net.minecraft.world.entity.npc.villager.Villager.createAttributes());
+        Registry.register(BuiltInRegistries.ENTITY_TYPE, SPIRITUALIST_KEY, SPIRITUALIST);
+        FabricDefaultAttributeRegistry.register(SPIRITUALIST, net.minecraft.world.entity.npc.villager.Villager.createAttributes());
+        Registry.register(BuiltInRegistries.ENTITY_TYPE, ECHO_KEEPER_KEY, ECHO_KEEPER);
+        FabricDefaultAttributeRegistry.register(ECHO_KEEPER, net.minecraft.world.entity.npc.villager.Villager.createAttributes());
         FabricDefaultAttributeRegistry.register(ECHO_DRAGON, EnderDragon.createAttributes()
             .add(Attributes.MAX_HEALTH, 250.0));
         FabricDefaultAttributeRegistry.register(ECHO_WARDEN, Warden.createAttributes()

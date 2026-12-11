@@ -127,5 +127,11 @@
  "item.echo_abyss.bell_leaves": "Колокольные листья",
  "item.echo_abyss.echo_log": "Эхо-бревно",
  "item.echo_abyss.echo_planks": "Эхо-доски",
- "item.echo_abyss.echo_leaves": "Эхо-листья"
+ "item.echo_abyss.echo_leaves": "Эхо-листья",
+ "entity.echo_abyss.echo_monk": "Эхо-монах",
+ "entity.echo_abyss.bell_priest": "Колокольный жрец",
+ "entity.echo_abyss.echo_scholar": "Резонансный учёный",
+ "entity.echo_abyss.echo_smith": "Эхо-кузнец",
+ "entity.echo_abyss.spiritualist": "Духовник",
+ "entity.echo_abyss.echo_keeper": "Хранитель Бездны"
 }
