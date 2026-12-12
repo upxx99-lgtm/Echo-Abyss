@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "echo_abyss:echo_planks_slab",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "add": false,
+       "conditions": [
+        {
+         "condition": "minecraft:block_state_property",
+         "block": "echo_abyss:echo_planks_slab",
+         "properties": {
+          "type": "double"
+         }
+        }
+       ],
+       "count": 2.0
+      }
+     ]
+    }
+   ],
+   "rolls": 1.0
+  }
+ ],
+ "random_sequence": "echo_abyss:blocks/echo_planks_slab"
+}

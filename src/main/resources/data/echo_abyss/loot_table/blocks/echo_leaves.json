@@ -14,6 +14,24 @@
     }
    ],
    "rolls": 1.0
+  },
+  {
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    },
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.08
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "echo_abyss:echo_sapling"
+    }
+   ],
+   "rolls": 1.0
   }
  ],
  "random_sequence": "echo_abyss:blocks/echo_leaves"

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "echo_abyss:bell_planks"
+ },
+ "pattern": [
+  "###"
+ ],
+ "result": {
+  "id": "echo_abyss:bell_planks_slab",
+  "count": 6
+ }
+}

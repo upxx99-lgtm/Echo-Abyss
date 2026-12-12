@@ -27,6 +27,7 @@ public class BellMaceItem extends MaceItem {
                 && player.getAttackStrengthScale(0.5F) > 0.9F) {
                 target.setDeltaMovement(target.getDeltaMovement().add(0.0, 0.9, 0.0));
                 target.hurtMarked = true;
+                SonicBlast.stun(target, true);
                 net.minecraft.world.phys.Vec3 at = target.position();
                 SoundWaves.emit(serverLevel, at, 10.0);
                 serverLevel.sendParticles(ModParticles.ECHO_RING, at.x, at.y + 0.2, at.z, 12, 0.6, 0.1, 0.6, 0.02);

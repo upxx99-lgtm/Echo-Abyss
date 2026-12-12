@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  "echo_abyss:bell_log"
+ ],
+ "result": {
+  "id": "echo_abyss:bell_planks",
+  "count": 4
+ }
+}

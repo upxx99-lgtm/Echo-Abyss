@@ -1,10 +1,7 @@
 package dev.echoabyss;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -37,19 +34,15 @@ import net.minecraft.world.phys.Vec3;
 public final class AbyssRealm {
     private static final ResourceKey<Level> ABYSS = ResourceKey.create(Registries.DIMENSION, EchoAbyss.id("echo_abyss"));
     private static final double HOLD_RADIUS = 200.0;
-    private static final Map<UUID, Integer> GATE_TIMERS = new HashMap<>();
-    private static boolean cleared = false;
+    /** A hidden block under the island: it is set once the dragon was created, so it is never created twice. */
+    private static final BlockPos MARKER = new BlockPos(0, 1, 0);
 
     private AbyssRealm() {
     }
 
     public static void initialize() {
         ServerTickEvents.END_SERVER_TICK.register(AbyssRealm::onServerTick);
-        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
-            cleared = false;
-            GATE_TIMERS.clear();
-            EchoCrystals.reset();
-        });
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> EchoCrystals.reset());
     }
 
     public static void onServerTick(MinecraftServer server) {
@@ -69,34 +62,33 @@ public final class AbyssRealm {
     }
 
     private static BlockPos centerTop(ServerLevel level) {
-        // the top block of the column at 0,0
         return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, BlockPos.ZERO).below();
     }
 
-    /** The top block of the outer-islands pad column (0, 30). */
-    private static BlockPos padTop(ServerLevel level) {
-        BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, new BlockPos(0, 0, 30)).below();
-        // no ground there (the island is smaller): use the height of the center instead
-        return top.getY() < 5 ? new BlockPos(0, centerTop(level).getY(), 30) : top;
+    private static boolean isLeftover(net.minecraft.world.level.block.state.BlockState state) {
+        return state.is(net.minecraft.world.level.block.Blocks.BEDROCK) || state.is(ModItems.ECHO_GLOW) || state.is(ModItems.ECHO_PORTAL)
+            || state.is(ModItems.ECHO_PORTAL_FRAME) || state.is(ModItems.ECHO_DRAGON_EGG);
     }
 
-    /** The floor of the exit portal: below the center pillar if it was already built. */
-    private static BlockPos exitFloor(ServerLevel level) {
+    /** The real ground in the middle of the island (skips the portal, the egg and anything left from older versions). */
+    private static BlockPos ground(ServerLevel level) {
         BlockPos pos = centerTop(level);
-        if (level.getBlockState(pos).is(ModItems.ECHO_GLOW) && level.getBlockState(pos.below()).is(net.minecraft.world.level.block.Blocks.BEDROCK)) {
+        while (pos.getY() > 5 && isLeftover(level.getBlockState(pos))) {
             pos = pos.below();
-            while (level.getBlockState(pos).is(net.minecraft.world.level.block.Blocks.BEDROCK)) {
-                pos = pos.below();
-            }
         }
         return pos;
     }
 
-    private static boolean isCleared(ServerLevel level) {
-        if (!cleared && level.getBlockState(padTop(level)).is(ModItems.ECHO_GLOW)) {
-            cleared = true;
+    /** The middle block of the exit portal, or null while there is no portal. */
+    private static BlockPos portalCenter(ServerLevel level) {
+        BlockPos pos = centerTop(level);
+        for (int i = 0; i < 16 && pos.getY() > 1; i++) {
+            if (level.getBlockState(pos).is(ModItems.ECHO_PORTAL)) {
+                return pos;
+            }
+            pos = pos.below();
         }
-        return cleared;
+        return null;
     }
 
     private static void tick(ServerLevel level) {
@@ -107,18 +99,24 @@ public final class AbyssRealm {
         if (players.isEmpty()) {
             return;
         }
-        if (isCleared(level)) {
-            gate(level, players);
+        removeExtraDragons(level);
+        BlockPos portal = portalCenter(level);
+        if (portal != null) {
             if (EchoCrystals.wantsRespawn(level)) {
-                reopenFight(level, players);
+                reopenFight(level, players, portal);
             }
         } else {
-            if (!level.getBlockState(exitFloor(level)).is(net.minecraft.world.level.block.Blocks.BEDROCK)) {
-                setExitPortal(level, false);
-            }
             EchoCrystals.crystals(level);
             ensureDragon(level, players);
             holdPlayers(level, players);
+        }
+    }
+
+    /** Older saves could end up with a whole flock of dragons: keep one. */
+    private static void removeExtraDragons(ServerLevel level) {
+        List<EchoDragon> dragons = level.getEntitiesOfClass(EchoDragon.class, new AABB(-600, -64, -600, 600, 448, 600));
+        for (int i = 1; i < dragons.size(); i++) {
+            dragons.get(i).discard();
         }
     }
 
@@ -129,17 +127,14 @@ public final class AbyssRealm {
                 near = true;
             }
         }
-        if (!near) {
-            return;
-        }
-        AABB box = new AABB(-400, -64, -400, 400, 448, 400);
-        if (!level.getEntitiesOfClass(EchoDragon.class, box).isEmpty()) {
+        if (!near || !level.getBlockState(MARKER).isAir()) {
             return;
         }
         Entity dragon = ModEntities.ECHO_DRAGON.create(level, EntitySpawnReason.TRIGGERED);
         if (dragon == null) {
             return;
         }
+        level.setBlockAndUpdate(MARKER, net.minecraft.world.level.block.Blocks.BARRIER.defaultBlockState());
         BlockPos spot = centerTop(level).above(40);
         dragon.setPos(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
         level.addFreshEntity(dragon);
@@ -158,14 +153,15 @@ public final class AbyssRealm {
         }
     }
 
-    /** Called when the dragon dies: opens the exit portal and builds the outer-islands pad. */
+    /** Called when the dragon dies: builds the exit portal (a ring of frames like in the End), the egg and the reward. */
     public static void onDragonDefeated(ServerLevel level) {
-        setExitPortal(level, true);
-        BlockPos eggPos = exitFloor(level).above(5);
+        BlockPos c = ground(level);
+        buildExit(level, c);
+        BlockPos eggPos = c.above();
         if (level.getBlockState(eggPos).isAir()) {
             level.setBlockAndUpdate(eggPos, ModItems.ECHO_DRAGON_EGG.defaultBlockState());
         }
-        net.minecraft.world.entity.item.ItemEntity head = new net.minecraft.world.entity.item.ItemEntity(level, 0.5, eggPos.getY() + 1.0, 0.5,
+        net.minecraft.world.entity.item.ItemEntity head = new net.minecraft.world.entity.item.ItemEntity(level, c.getX() + 0.5, c.getY() + 3.0, c.getZ() + 0.5,
             new net.minecraft.world.item.ItemStack(ModItems.ECHO_DRAGON_HEAD));
         level.addFreshEntity(head);
         for (ServerPlayer player : level.players()) {
@@ -177,70 +173,57 @@ public final class AbyssRealm {
                 player.sendSystemMessage(Component.translatable("message.echo_abyss.island_key"));
             }
         }
-        BlockPos pad = padTop(level);
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
-                boolean center = dx == 0 && dz == 0;
-                level.setBlockAndUpdate(pad.offset(dx, 0, dz), (center ? ModItems.ECHO_GLOW : ModItems.ECHO_BRICKS).defaultBlockState());
-            }
-        }
-        cleared = true;
     }
 
-    /**
-     * The exit portal, like the one in the End: a brick bowl with a pillar in the middle.
-     * open = true fills the ring around the pillar with portal blocks, false empties it.
-     */
-    private static void setExitPortal(ServerLevel level, boolean open) {
-        BlockPos floor = exitFloor(level);
-        net.minecraft.world.level.block.state.BlockState bedrock = net.minecraft.world.level.block.Blocks.BEDROCK.defaultBlockState();
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
-                boolean edge = Math.abs(dx) == 2 || Math.abs(dz) == 2;
-                boolean center = dx == 0 && dz == 0;
-                level.setBlockAndUpdate(floor.offset(dx, 0, dz), bedrock);
-                if (edge) {
-                    level.setBlockAndUpdate(floor.offset(dx, 1, dz), bedrock);
-                } else if (!center) {
-                    level.setBlockAndUpdate(floor.offset(dx, 1, dz), (open ? ModItems.ECHO_PORTAL : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
+    /** Same shape as the End exit / stronghold portal: 12 frames with eyes, facing the middle, and a 3x3 portal inside. */
+    private static void buildExit(ServerLevel level, BlockPos c) {
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                for (int dy = -1; dy <= 14; dy++) {
+                    BlockPos p = c.offset(dx, dy, dz);
+                    if (dy >= 1 && isLeftover(level.getBlockState(p))) {
+                        level.setBlockAndUpdate(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                    }
+                }
+                if (Math.abs(dx) <= 2 && Math.abs(dz) <= 2) {
+                    level.setBlockAndUpdate(c.offset(dx, -1, dz), ModItems.ECHO_STONE.defaultBlockState());
                 }
             }
         }
-        for (int dy = 1; dy <= 3; dy++) {
-            level.setBlockAndUpdate(floor.above(dy), bedrock);
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                int ax = Math.abs(dx);
+                int az = Math.abs(dz);
+                if (ax == 2 && az == 2) {
+                    continue;
+                }
+                BlockPos p = c.offset(dx, 0, dz);
+                if (ax <= 1 && az <= 1) {
+                    level.setBlockAndUpdate(p, ModItems.ECHO_PORTAL.defaultBlockState());
+                } else {
+                    net.minecraft.core.Direction facing = dz == -2 ? net.minecraft.core.Direction.SOUTH : dz == 2 ? net.minecraft.core.Direction.NORTH
+                        : dx == -2 ? net.minecraft.core.Direction.EAST : net.minecraft.core.Direction.WEST;
+                    level.setBlockAndUpdate(p, ModItems.ECHO_PORTAL_FRAME.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, facing)
+                        .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EYE, true));
+                }
+            }
         }
-        level.setBlockAndUpdate(floor.above(4), ModItems.ECHO_GLOW.defaultBlockState());
     }
 
-    /** All crystals were freed from wool: close the portals and let the dragon come back. */
-    private static void reopenFight(ServerLevel level, List<ServerPlayer> players) {
-        setExitPortal(level, false);
-        level.setBlockAndUpdate(padTop(level), ModItems.ECHO_BRICKS.defaultBlockState());
-        cleared = false;
+    /** All crystals were freed from wool: close the portal and let the dragon come back. */
+    private static void reopenFight(ServerLevel level, List<ServerPlayer> players, BlockPos portal) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                level.setBlockAndUpdate(portal.offset(dx, 0, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            }
+        }
+        level.setBlockAndUpdate(MARKER, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
         for (ServerPlayer player : players) {
             player.sendSystemMessage(Component.translatable("message.echo_abyss.dragon_returns"));
         }
-        level.playSound((Player) null, 0.5, exitFloor(level).getY() + 5.0, 0.5, ModSounds.ECHO_PORTAL, SoundSource.HOSTILE, 4.0F, 0.5F);
+        level.playSound((Player) null, 0.5, portal.getY() + 5.0, 0.5, ModSounds.ECHO_PORTAL, SoundSource.HOSTILE, 4.0F, 0.5F);
         ensureDragon(level, players);
-    }
-
-    private static void gate(ServerLevel level, List<ServerPlayer> players) {
-        BlockPos top = padTop(level);
-        level.sendParticles(ModParticles.ECHO_WISP, top.getX() + 0.5, top.getY() + 1.2, top.getZ() + 0.5, 12, 1.2, 0.6, 1.2, 0.02);
-        for (ServerPlayer player : players) {
-            boolean onPad = Math.abs(player.getX() - (top.getX() + 0.5)) <= 2.5
-                && Math.abs(player.getZ() - (top.getZ() + 0.5)) <= 2.5
-                && player.getY() >= top.getY() + 0.9 && player.getY() <= top.getY() + 3.0;
-            if (!onPad || player.isSpectator()) {
-                GATE_TIMERS.remove(player.getUUID());
-                continue;
-            }
-            int seconds = GATE_TIMERS.merge(player.getUUID(), 1, Integer::sum);
-            if (seconds >= 3) {
-                GATE_TIMERS.remove(player.getUUID());
-                travelToOuterIslands(level, player, !player.isShiftKeyDown());
-            }
-        }
     }
 
     public static void travelToOuterIslands(ServerLevel level, ServerPlayer player, boolean echoSide) {

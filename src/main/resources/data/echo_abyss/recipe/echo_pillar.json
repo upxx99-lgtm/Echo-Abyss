@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "key": {
+  "#": "echo_abyss:echo_purpur_slab"
+ },
+ "pattern": [
+  "#",
+  "#"
+ ],
+ "result": {
+  "id": "echo_abyss:echo_pillar",
+  "count": 1
+ }
+}

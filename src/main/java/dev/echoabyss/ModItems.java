@@ -103,7 +103,7 @@ public final class ModItems {
 	// dropped by the Echo Dragon (like the dragon head and egg in Ice and Fire)
 	public static final Block ECHO_DRAGON_EGG = registerBlock("echo_dragon_egg", Block::new,
 		BlockBehaviour.Properties.of().strength(3.0F, 9.0F).sound(SoundType.AMETHYST).lightLevel(state -> 6).noOcclusion());
-	public static final Block ECHO_DRAGON_HEAD = registerBlock("echo_dragon_head", Block::new,
+	public static final Block ECHO_DRAGON_HEAD = registerBlock("echo_dragon_head", EchoDragonHeadBlock::new,
 		BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.BONE_BLOCK).noOcclusion());
 
 	public static final Block BELL_LOG = registerBlock("bell_log", net.minecraft.world.level.block.RotatedPillarBlock::new,
@@ -118,6 +118,28 @@ public final class ModItems {
 		BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.WOOD));
 	public static final Block ECHO_LEAVES = registerBlock("echo_leaves", Block::new,
 		BlockBehaviour.Properties.of().strength(0.2F).sound(SoundType.GRASS));
+
+	// ---- more building blocks, soils and saplings ----
+	public static final Block ECHO_SOIL = registerBlock("echo_soil", Block::new,
+		BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GRAVEL));
+	public static final Block BELL_SOIL = registerBlock("bell_soil", Block::new,
+		BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GRAVEL));
+	public static final Block ECHO_BRICKS_STAIRS = registerBlock("echo_bricks_stairs", props -> new net.minecraft.world.level.block.StairBlock(ECHO_BRICKS.defaultBlockState(), props),
+		BlockBehaviour.Properties.of().strength(3.0F, 9.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+	public static final Block ECHO_BRICKS_SLAB = registerBlock("echo_bricks_slab", net.minecraft.world.level.block.SlabBlock::new,
+		BlockBehaviour.Properties.of().strength(3.0F, 9.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+	public static final Block ECHO_PLANKS_STAIRS = registerBlock("echo_planks_stairs", props -> new net.minecraft.world.level.block.StairBlock(ECHO_PLANKS.defaultBlockState(), props),
+		BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.WOOD));
+	public static final Block ECHO_PLANKS_SLAB = registerBlock("echo_planks_slab", net.minecraft.world.level.block.SlabBlock::new,
+		BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.WOOD));
+	public static final Block BELL_PLANKS_STAIRS = registerBlock("bell_planks_stairs", props -> new net.minecraft.world.level.block.StairBlock(BELL_PLANKS.defaultBlockState(), props),
+		BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.WOOD));
+	public static final Block BELL_PLANKS_SLAB = registerBlock("bell_planks_slab", net.minecraft.world.level.block.SlabBlock::new,
+		BlockBehaviour.Properties.of().strength(2.0F, 3.0F).sound(SoundType.WOOD));
+	public static final Block ECHO_SAPLING = registerBlock("echo_sapling", props -> new EchoSaplingBlock(props, "echo_tree"),
+		BlockBehaviour.Properties.of().noCollision().instabreak().randomTicks().noOcclusion().sound(SoundType.GRASS));
+	public static final Block BELL_SAPLING = registerBlock("bell_sapling", props -> new EchoSaplingBlock(props, "bell_tree"),
+		BlockBehaviour.Properties.of().noCollision().instabreak().randomTicks().noOcclusion().sound(SoundType.GRASS));
 
 	// ---- tools ----
 	public static final Item ECHO_SWORD = register("echo_sword", Item::new, new Item.Properties().sword(ECHO_MATERIAL, 3.0F, -2.4F));
@@ -171,6 +193,16 @@ public final class ModItems {
 			output.accept(ECHO_LOG);
 			output.accept(ECHO_PLANKS);
 			output.accept(ECHO_LEAVES);
+			output.accept(ECHO_SAPLING);
+			output.accept(BELL_SAPLING);
+			output.accept(ECHO_SOIL);
+			output.accept(BELL_SOIL);
+			output.accept(ECHO_PLANKS_STAIRS);
+			output.accept(ECHO_PLANKS_SLAB);
+			output.accept(BELL_PLANKS_STAIRS);
+			output.accept(BELL_PLANKS_SLAB);
+			output.accept(ECHO_BRICKS_STAIRS);
+			output.accept(ECHO_BRICKS_SLAB);
 			output.accept(ECHO_EYE);
 			output.accept(ECHO_TRIM_TEMPLATE);
 			output.accept(BELL_TRIM_TEMPLATE);
