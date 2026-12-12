@@ -1,10 +1,10 @@
 {
+ "parent": "block/block",
  "textures": {
   "particle": "echo_abyss:block/echo_portal_frame_side",
   "bottom": "echo_abyss:block/echo_portal_frame_bottom",
   "top": "echo_abyss:block/echo_portal_frame_top",
-  "side": "echo_abyss:block/echo_portal_frame_side",
-  "eye": "echo_abyss:block/echo_portal_frame_eye"
+  "side": "echo_abyss:block/echo_portal_frame_side"
  },
  "elements": [
   {

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:block/cross",
+ "textures": {
+  "cross": "echo_abyss:block/echo_sapling"
+ }
+}

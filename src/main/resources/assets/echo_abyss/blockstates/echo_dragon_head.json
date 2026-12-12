@@ -1,7 +1,64 @@
 {
  "variants": {
-  "": {
-   "model": "echo_abyss:block/echo_dragon_head"
+  "rotation=0": {
+   "model": "echo_abyss:block/echo_dragon_head_r0",
+   "y": 180
+  },
+  "rotation=1": {
+   "model": "echo_abyss:block/echo_dragon_head_r1",
+   "y": 180
+  },
+  "rotation=2": {
+   "model": "echo_abyss:block/echo_dragon_head_r2",
+   "y": 180
+  },
+  "rotation=3": {
+   "model": "echo_abyss:block/echo_dragon_head_r3",
+   "y": 270
+  },
+  "rotation=4": {
+   "model": "echo_abyss:block/echo_dragon_head_r0",
+   "y": 270
+  },
+  "rotation=5": {
+   "model": "echo_abyss:block/echo_dragon_head_r1",
+   "y": 270
+  },
+  "rotation=6": {
+   "model": "echo_abyss:block/echo_dragon_head_r2",
+   "y": 270
+  },
+  "rotation=7": {
+   "model": "echo_abyss:block/echo_dragon_head_r3"
+  },
+  "rotation=8": {
+   "model": "echo_abyss:block/echo_dragon_head_r0"
+  },
+  "rotation=9": {
+   "model": "echo_abyss:block/echo_dragon_head_r1"
+  },
+  "rotation=10": {
+   "model": "echo_abyss:block/echo_dragon_head_r2"
+  },
+  "rotation=11": {
+   "model": "echo_abyss:block/echo_dragon_head_r3",
+   "y": 90
+  },
+  "rotation=12": {
+   "model": "echo_abyss:block/echo_dragon_head_r0",
+   "y": 90
+  },
+  "rotation=13": {
+   "model": "echo_abyss:block/echo_dragon_head_r1",
+   "y": 90
+  },
+  "rotation=14": {
+   "model": "echo_abyss:block/echo_dragon_head_r2",
+   "y": 90
+  },
+  "rotation=15": {
+   "model": "echo_abyss:block/echo_dragon_head_r3",
+   "y": 180
   }
  }
 }

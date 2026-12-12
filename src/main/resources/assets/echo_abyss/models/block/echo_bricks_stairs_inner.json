@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/stairs_inner",
+ "textures": {
+  "bottom": "echo_abyss:block/echo_bricks",
+  "top": "echo_abyss:block/echo_bricks",
+  "side": "echo_abyss:block/echo_bricks"
+ }
+}

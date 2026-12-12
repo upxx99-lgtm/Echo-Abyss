@@ -1,6 +1,7 @@
 {
-	"parent": "minecraft:block/cube_all",
-	"textures": {
-		"all": "echo_abyss:block/deep_echo_stone"
-	}
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "echo_abyss:block/deep_echo_stone_top",
+  "side": "echo_abyss:block/deep_echo_stone"
+ }
 }
