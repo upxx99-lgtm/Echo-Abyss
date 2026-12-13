@@ -142,5 +142,6 @@
  "item.echo_abyss.bell_planks_stairs": "Bell Stairs",
  "block.echo_abyss.bell_planks_slab": "Bell Slab",
  "item.echo_abyss.bell_planks_slab": "Bell Slab",
- "block.echo_abyss.echo_city": "Echo City"
+ "block.echo_abyss.echo_city": "Echo City",
+ "trim_material.echo_abyss.echo": "Echo Ingot"
 }

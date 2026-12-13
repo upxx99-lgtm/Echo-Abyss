@@ -79,6 +79,13 @@
      "model": "echo_abyss:item/echo_chestplate_resin_trim"
     },
     "when": "minecraft:resin"
+   },
+   {
+    "model": {
+     "type": "minecraft:model",
+     "model": "echo_abyss:item/echo_chestplate_echo_trim"
+    },
+    "when": "echo_abyss:echo"
    }
   ],
   "fallback": {

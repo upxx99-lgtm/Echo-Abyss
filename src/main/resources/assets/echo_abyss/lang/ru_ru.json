@@ -142,5 +142,6 @@
  "item.echo_abyss.bell_planks_stairs": "Колокольные ступени",
  "block.echo_abyss.bell_planks_slab": "Колокольная плита",
  "item.echo_abyss.bell_planks_slab": "Колокольная плита",
- "block.echo_abyss.echo_city": "Echo City"
+ "block.echo_abyss.echo_city": "Echo City",
+ "trim_material.echo_abyss.echo": "Звонкий слиток"
 }

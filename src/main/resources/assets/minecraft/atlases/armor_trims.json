@@ -19,7 +19,8 @@
     "netherite_darker": "minecraft:trims/color_palettes/netherite_darker",
     "quartz": "minecraft:trims/color_palettes/quartz",
     "redstone": "minecraft:trims/color_palettes/redstone",
-    "resin": "minecraft:trims/color_palettes/resin"
+    "resin": "minecraft:trims/color_palettes/resin",
+    "echo": "echo_abyss:trims/color_palettes/echo"
    },
    "textures": [
     "echo_abyss:trims/entity/humanoid/echo",

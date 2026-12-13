@@ -101,6 +101,7 @@ public final class AbyssRealm {
             return;
         }
         removeExtraDragons(level);
+        removeVanillaDragons(level);
         BlockPos portal = portalCenter(level);
         if (portal != null) {
             if (EchoCrystals.wantsRespawn(level)) {
@@ -110,6 +111,20 @@ public final class AbyssRealm {
             EchoCrystals.crystals(level);
             ensureDragon(level, players);
             holdPlayers(level, players);
+        }
+    }
+
+    /** Only our own dragon belongs here: any vanilla Ender Dragon is removed and ours is spawned instead. */
+    private static void removeVanillaDragons(ServerLevel level) {
+        boolean removed = false;
+        for (net.minecraft.world.entity.boss.enderdragon.EnderDragon dragon : level.getEntitiesOfClass(net.minecraft.world.entity.boss.enderdragon.EnderDragon.class, new AABB(-600, -64, -600, 600, 448, 600))) {
+            if (!(dragon instanceof EchoDragon)) {
+                dragon.discard();
+                removed = true;
+            }
+        }
+        if (removed) {
+            level.setBlockAndUpdate(MARKER, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
         }
     }
 
@@ -146,7 +161,11 @@ public final class AbyssRealm {
             if (player.isSpectator()) {
                 continue;
             }
-            if (Math.hypot(player.getX(), player.getZ()) > HOLD_RADIUS) {
+            double distance = Math.hypot(player.getX(), player.getZ());
+            if (distance < 150.0) {
+                player.removeTag("echo_far");
+            }
+            if (distance > HOLD_RADIUS && !player.getTags().contains("echo_far")) {
                 Vec3 back = Vec3.atCenterOf(centerTop(level).above());
                 player.teleport(new TeleportTransition(level, back, Vec3.ZERO, player.getYRot(), player.getXRot(), TeleportTransition.DO_NOTHING));
                 player.sendSystemMessage(Component.translatable("message.echo_abyss.dragon_blocks"));
@@ -256,6 +275,7 @@ public final class AbyssRealm {
             }
             target = new Vec3(x + 0.5, platformY, z + 0.5);
         }
+        player.addTag("echo_far");
         level.playSound((Player) null, player.getX(), player.getY(), player.getZ(), ModSounds.ECHO_PORTAL, SoundSource.PLAYERS, 1.0F, 1.0F);
         player.teleport(new TeleportTransition(level, target, Vec3.ZERO, player.getYRot(), player.getXRot(), TeleportTransition.DO_NOTHING));
         player.sendSystemMessage(Component.translatable(echoSide ? "message.echo_abyss.gate_echo" : "message.echo_abyss.gate_bell"));

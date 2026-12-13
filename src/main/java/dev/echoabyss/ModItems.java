@@ -51,8 +51,8 @@ public final class ModItems {
 	// Eye of Ender tuned by the Echo Bell; opens the Echo portal
 	public static final Item ECHO_ISLAND_KEY = register("echo_island_key", IslandKeyItem::new,
 		new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
-	public static final Item ECHO_TRIM_TEMPLATE = register("echo_armor_trim_smithing_template", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
-	public static final Item BELL_TRIM_TEMPLATE = register("bell_armor_trim_smithing_template", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+	public static final Item ECHO_TRIM_TEMPLATE = register("echo_armor_trim_smithing_template", props -> net.minecraft.world.item.SmithingTemplateItem.createArmorTrimTemplate(ResourceKey.create(Registries.TRIM_PATTERN, EchoAbyss.id("echo")), props), new Item.Properties().rarity(Rarity.UNCOMMON));
+	public static final Item BELL_TRIM_TEMPLATE = register("bell_armor_trim_smithing_template", props -> net.minecraft.world.item.SmithingTemplateItem.createArmorTrimTemplate(ResourceKey.create(Registries.TRIM_PATTERN, EchoAbyss.id("bell")), props), new Item.Properties().rarity(Rarity.UNCOMMON));
 	public static final Item ECHO_EYE = register("echo_eye", EchoEyeItem::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 
 	// Teleporter: has durability, every trip INTO the abyss costs 1. Repair with Echo Shards in an anvil.
@@ -62,7 +62,7 @@ public final class ModItems {
 	// ---- materials ----
 	public static final Item BELL_CRYSTAL = register("bell_crystal", Item::new, new Item.Properties());
 	public static final Item ECHO_SHARD = register("echo_shard", Item::new, new Item.Properties());
-	public static final Item ECHO_INGOT = register("echo_ingot", Item::new, new Item.Properties());
+	public static final Item ECHO_INGOT = register("echo_ingot", Item::new, new Item.Properties().trimMaterial(ResourceKey.create(Registries.TRIM_MATERIAL, EchoAbyss.id("echo"))));
 	public static final Item ECHO_UPGRADE_TEMPLATE = register("echo_upgrade_template", Item::new, new Item.Properties());
 
 	// ---- ore block ----
