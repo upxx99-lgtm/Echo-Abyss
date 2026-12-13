@@ -102,9 +102,9 @@ public final class ModItems {
 
 	// dropped by the Echo Dragon (like the dragon head and egg in Ice and Fire)
 	public static final Block ECHO_DRAGON_EGG = registerBlock("echo_dragon_egg", Block::new,
-		BlockBehaviour.Properties.of().strength(3.0F, 9.0F).sound(SoundType.AMETHYST).lightLevel(state -> 6).noOcclusion());
+		BlockBehaviour.Properties.of().strength(3.0F, 9.0F).sound(SoundType.AMETHYST).lightLevel(state -> 6).noOcclusion(), Rarity.EPIC);
 	public static final Block ECHO_DRAGON_HEAD = registerBlock("echo_dragon_head", EchoDragonHeadBlock::new,
-		BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.BONE_BLOCK).noOcclusion());
+		BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.BONE_BLOCK).noOcclusion(), Rarity.EPIC);
 
 	public static final Block BELL_LOG = registerBlock("bell_log", net.minecraft.world.level.block.RotatedPillarBlock::new,
 		BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD));
@@ -165,16 +165,16 @@ public final class ModItems {
 
 	// ---- armor ----
 	public static final Item ECHO_HELMET = register("echo_helmet", Item::new,
-		new Item.Properties().humanoidArmor(EchoArmorMaterial.INSTANCE, ArmorType.HELMET)
+		new Item.Properties().rarity(Rarity.RARE).humanoidArmor(EchoArmorMaterial.INSTANCE, ArmorType.HELMET)
 			.durability(ArmorType.HELMET.getDurability(EchoArmorMaterial.BASE_DURABILITY)));
 	public static final Item ECHO_CHESTPLATE = register("echo_chestplate", Item::new,
-		new Item.Properties().humanoidArmor(EchoArmorMaterial.INSTANCE, ArmorType.CHESTPLATE)
+		new Item.Properties().rarity(Rarity.RARE).humanoidArmor(EchoArmorMaterial.INSTANCE, ArmorType.CHESTPLATE)
 			.durability(ArmorType.CHESTPLATE.getDurability(EchoArmorMaterial.BASE_DURABILITY)));
 	public static final Item ECHO_LEGGINGS = register("echo_leggings", Item::new,
-		new Item.Properties().humanoidArmor(EchoArmorMaterial.INSTANCE, ArmorType.LEGGINGS)
+		new Item.Properties().rarity(Rarity.RARE).humanoidArmor(EchoArmorMaterial.INSTANCE, ArmorType.LEGGINGS)
 			.durability(ArmorType.LEGGINGS.getDurability(EchoArmorMaterial.BASE_DURABILITY)));
 	public static final Item ECHO_BOOTS = register("echo_boots", Item::new,
-		new Item.Properties().humanoidArmor(EchoArmorMaterial.INSTANCE, ArmorType.BOOTS)
+		new Item.Properties().rarity(Rarity.RARE).humanoidArmor(EchoArmorMaterial.INSTANCE, ArmorType.BOOTS)
 			.durability(ArmorType.BOOTS.getDurability(EchoArmorMaterial.BASE_DURABILITY)));
 
 	public static final ResourceKey<CreativeModeTab> TAB_KEY =
@@ -255,11 +255,15 @@ public final class ModItems {
 	}
 
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
+		return registerBlock(name, factory, properties, Rarity.COMMON);
+	}
+
+	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties, Rarity rarity) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, EchoAbyss.id(name));
 		Block block = factory.apply(properties.setId(key));
 		Registry.register(BuiltInRegistries.BLOCK, key, block);
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, EchoAbyss.id(name));
-		Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, new Item.Properties().setId(itemKey)));
+		Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, new Item.Properties().rarity(rarity).setId(itemKey)));
 		return block;
 	}
 

@@ -161,9 +161,6 @@ public final class AbyssRealm {
         if (level.getBlockState(eggPos).isAir()) {
             level.setBlockAndUpdate(eggPos, ModItems.ECHO_DRAGON_EGG.defaultBlockState());
         }
-        net.minecraft.world.entity.item.ItemEntity head = new net.minecraft.world.entity.item.ItemEntity(level, c.getX() + 0.5, c.getY() + 3.0, c.getZ() + 0.5,
-            new net.minecraft.world.item.ItemStack(ModItems.ECHO_DRAGON_HEAD));
-        level.addFreshEntity(head);
         for (ServerPlayer player : level.players()) {
             if (Math.hypot(player.getX(), player.getZ()) < 300.0) {
                 net.minecraft.world.item.ItemStack key = new net.minecraft.world.item.ItemStack(ModItems.ECHO_ISLAND_KEY);
@@ -229,22 +226,33 @@ public final class AbyssRealm {
     public static void travelToOuterIslands(ServerLevel level, ServerPlayer player, boolean echoSide) {
         int sign = echoSide ? 1 : -1;
         Vec3 target = null;
-        for (int i = 0; i < 64 && target == null; i++) {
-            int x = sign * (1100 + (i % 8) * 80);
-            int z = 1100 + (i / 8) * 80;
+        for (int i = 0; i < 16 && target == null; i++) {
+            int x = sign * (1100 + (i % 4) * 96);
+            int z = 1100 + (i / 4) * 96;
+            level.getChunk(x >> 4, z >> 4);
             int y = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z)).getY();
             if (y > 20) {
                 target = new Vec3(x + 0.5, y, z + 0.5);
             }
         }
         if (target == null) {
-            // no island found: make a small platform
+            // no island found: build a real platform (chunks are loaded first, otherwise the blocks would not be placed)
             int x = sign * 1200;
             int z = 1200;
-            int platformY = Math.max(70, centerTop(level).getY());
-            for (int dx = -2; dx <= 2; dx++) {
-                for (int dz = -2; dz <= 2; dz++) {
-                    level.setBlockAndUpdate(new BlockPos(x + dx, platformY - 1, z + dz), ModItems.ECHO_STONE.defaultBlockState());
+            int platformY = 80;
+            for (int cx = (x - 8) >> 4; cx <= (x + 8) >> 4; cx++) {
+                for (int cz = (z - 8) >> 4; cz <= (z + 8) >> 4; cz++) {
+                    level.getChunk(cx, cz);
+                }
+            }
+            for (int dx = -6; dx <= 6; dx++) {
+                for (int dz = -6; dz <= 6; dz++) {
+                    if (dx * dx + dz * dz > 40) {
+                        continue;
+                    }
+                    level.setBlockAndUpdate(new BlockPos(x + dx, platformY - 2, z + dz), ModItems.ECHO_STONE.defaultBlockState());
+                    level.setBlockAndUpdate(new BlockPos(x + dx, platformY - 1, z + dz), (echoSide ? ModItems.ECHO_SOIL : ModItems.BELL_SOIL).defaultBlockState());
+                    level.setBlockAndUpdate(new BlockPos(x + dx, platformY, z + dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
                 }
             }
             target = new Vec3(x + 0.5, platformY, z + 0.5);
