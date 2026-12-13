@@ -2,7 +2,7 @@ name: Build mod
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "**" ]
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
@@ -22,11 +22,20 @@ jobs:
         java-version: '25'
         distribution: 'temurin'
 
+    - name: Set up Gradle (cache downloads)
+      uses: gradle/actions/setup-gradle@v4
+
     - name: Make gradlew executable
       run: chmod +x ./gradlew
 
-    - name: Build with Gradle Wrapper
-      run: ./gradlew build
+    - name: Build with Gradle Wrapper (retries if Maven is busy)
+      run: |
+        for i in 1 2 3 4; do
+          ./gradlew build --no-daemon && exit 0
+          echo "Attempt $i failed, waiting before retry..."
+          sleep 60
+        done
+        exit 1
 
     - name: Upload mod jar
       uses: actions/upload-artifact@v4
