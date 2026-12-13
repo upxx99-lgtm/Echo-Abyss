@@ -7,7 +7,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 
-/** Click the Echo Dragon Egg and it jumps to a nearby spot, like the dragon egg in the End. */
+/** Click the Echo Dragon Egg and it goes straight into your inventory. */
 public final class DragonEggTeleport {
     private DragonEggTeleport() {
     }
@@ -19,16 +19,12 @@ public final class DragonEggTeleport {
                 return InteractionResult.PASS;
             }
             if (level instanceof ServerLevel serverLevel && !player.isSpectator()) {
-                for (int i = 0; i < 60; i++) {
-                    BlockPos target = pos.offset(serverLevel.getRandom().nextInt(31) - 15, serverLevel.getRandom().nextInt(15) - 7, serverLevel.getRandom().nextInt(31) - 15);
-                    if (serverLevel.getBlockState(target).isAir() && !target.equals(pos)) {
-                        serverLevel.setBlockAndUpdate(target, ModItems.ECHO_DRAGON_EGG.defaultBlockState());
-                        serverLevel.removeBlock(pos, false);
-                        serverLevel.sendParticles(ModParticles.ECHO_WISP, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 30, 0.3, 0.3, 0.3, 0.1);
-                        serverLevel.playSound((Player) null, target.getX() + 0.5, target.getY() + 0.5, target.getZ() + 0.5, ModSounds.ECHO_PORTAL, SoundSource.BLOCKS, 0.6F, 1.6F);
-                        break;
-                    }
+                net.minecraft.world.item.ItemStack egg = new net.minecraft.world.item.ItemStack(ModItems.ECHO_DRAGON_EGG);
+                serverLevel.removeBlock(pos, false);
+                if (!player.getInventory().add(egg)) {
+                    player.drop(egg, false);
                 }
+                serverLevel.playSound((Player) null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, ModSounds.ECHO_PORTAL, SoundSource.BLOCKS, 0.6F, 1.6F);
             }
             return InteractionResult.SUCCESS;
         });

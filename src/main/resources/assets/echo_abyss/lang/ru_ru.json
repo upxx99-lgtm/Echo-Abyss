@@ -100,10 +100,10 @@
  "block.echo_abyss.echo_purpur_slab": "Плита из эхо-пурпура",
  "item.echo_abyss.echo_purpur_stairs": "Ступени из эхо-пурпура",
  "item.echo_abyss.echo_purpur_slab": "Плита из эхо-пурпура",
- "item.echo_abyss.echo_armor_trim_smithing_template": "Кузнечный шаблон: Эхо",
- "item.echo_abyss.bell_armor_trim_smithing_template": "Кузнечный шаблон: Колокол",
- "trim_pattern.echo_abyss.echo": "Эхо-узор",
- "trim_pattern.echo_abyss.bell": "Колокольный узор",
+ "item.echo_abyss.echo_armor_trim_smithing_template": "Кузнечный шаблон",
+ "item.echo_abyss.bell_armor_trim_smithing_template": "Кузнечный шаблон",
+ "trim_pattern.echo_abyss.echo": "Отделка «Эхо»",
+ "trim_pattern.echo_abyss.bell": "Отделка «Колокол»",
  "block.echo_abyss.bell_log": "Колокольное бревно",
  "block.echo_abyss.bell_planks": "Колокольные доски",
  "block.echo_abyss.bell_leaves": "Колокольные листья",
@@ -141,5 +141,6 @@
  "block.echo_abyss.bell_planks_stairs": "Колокольные ступени",
  "item.echo_abyss.bell_planks_stairs": "Колокольные ступени",
  "block.echo_abyss.bell_planks_slab": "Колокольная плита",
- "item.echo_abyss.bell_planks_slab": "Колокольная плита"
+ "item.echo_abyss.bell_planks_slab": "Колокольная плита",
+ "block.echo_abyss.echo_city": "Echo City"
 }

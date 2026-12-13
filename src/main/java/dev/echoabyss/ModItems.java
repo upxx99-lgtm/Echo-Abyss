@@ -94,11 +94,11 @@ public final class ModItems {
 	// ---- Echo portal (like the End portal in strongholds) ----
 	public static final Block ECHO_PORTAL_FRAME = registerBlock("echo_portal_frame", EchoPortalFrameBlock::new,
 		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.GLASS).lightLevel(state -> 1).noOcclusion());
-	public static final Block ECHO_PORTAL = registerBlock("echo_portal", Block::new,
-		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.GLASS).lightLevel(state -> 15).noOcclusion());
+	public static final Block ECHO_PORTAL = registerBlock("echo_portal", EchoPortalBlock::new,
+		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.GLASS).lightLevel(state -> 15).noOcclusion().noCollision());
 	// sits on the towers around the dragon island; heals the dragon unless it is covered with wool
 	public static final Block ECHO_CRYSTAL = registerBlock("echo_crystal", Block::new,
-		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.AMETHYST).lightLevel(state -> 15));
+		BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.AMETHYST).lightLevel(state -> 15).noOcclusion());
 
 	// dropped by the Echo Dragon (like the dragon head and egg in Ice and Fire)
 	public static final Block ECHO_DRAGON_EGG = registerBlock("echo_dragon_egg", Block::new,

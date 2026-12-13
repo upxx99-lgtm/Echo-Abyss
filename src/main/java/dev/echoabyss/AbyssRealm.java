@@ -82,9 +82,10 @@ public final class AbyssRealm {
     /** The middle block of the exit portal, or null while there is no portal. */
     private static BlockPos portalCenter(ServerLevel level) {
         BlockPos pos = centerTop(level);
-        for (int i = 0; i < 16 && pos.getY() > 1; i++) {
-            if (level.getBlockState(pos).is(ModItems.ECHO_PORTAL)) {
-                return pos;
+        for (int i = 0; i < 24 && pos.getY() > 1; i++) {
+            BlockPos side = new BlockPos(2, pos.getY(), 0);
+            if (level.getBlockState(side).is(ModItems.ECHO_PORTAL)) {
+                return new BlockPos(0, pos.getY(), 0);
             }
             pos = pos.below();
         }
@@ -157,7 +158,7 @@ public final class AbyssRealm {
     public static void onDragonDefeated(ServerLevel level) {
         BlockPos c = ground(level);
         buildExit(level, c);
-        BlockPos eggPos = c.above();
+        BlockPos eggPos = c.above(4);
         if (level.getBlockState(eggPos).isAir()) {
             level.setBlockAndUpdate(eggPos, ModItems.ECHO_DRAGON_EGG.defaultBlockState());
         }
@@ -172,47 +173,45 @@ public final class AbyssRealm {
         }
     }
 
-    /** Same shape as the End exit / stronghold portal: 12 frames with eyes, facing the middle, and a 3x3 portal inside. */
+    /** The End-style exit: a bedrock bowl, a bedrock pillar with torches in the middle and portal blocks around it. */
     private static void buildExit(ServerLevel level, BlockPos c) {
-        for (int dx = -3; dx <= 3; dx++) {
-            for (int dz = -3; dz <= 3; dz++) {
-                for (int dy = -1; dy <= 14; dy++) {
+        var bedrock = net.minecraft.world.level.block.Blocks.BEDROCK.defaultBlockState();
+        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        for (int dx = -5; dx <= 5; dx++) {
+            for (int dz = -5; dz <= 5; dz++) {
+                double d = Math.sqrt(dx * dx + dz * dz);
+                for (int dy = 1; dy <= 14; dy++) {
                     BlockPos p = c.offset(dx, dy, dz);
-                    if (dy >= 1 && isLeftover(level.getBlockState(p))) {
-                        level.setBlockAndUpdate(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                    if (d <= 4.5 && isLeftover(level.getBlockState(p))) {
+                        level.setBlockAndUpdate(p, air);
                     }
                 }
-                if (Math.abs(dx) <= 2 && Math.abs(dz) <= 2) {
-                    level.setBlockAndUpdate(c.offset(dx, -1, dz), ModItems.ECHO_STONE.defaultBlockState());
+                if (d > 4.0) {
+                    continue;
+                }
+                if (d <= 3.5) {
+                    level.setBlockAndUpdate(c.offset(dx, -1, dz), bedrock);
+                    level.setBlockAndUpdate(c.offset(dx, 0, dz), d <= 2.5 ? ModItems.ECHO_PORTAL.defaultBlockState() : bedrock);
                 }
             }
         }
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
-                int ax = Math.abs(dx);
-                int az = Math.abs(dz);
-                if (ax == 2 && az == 2) {
-                    continue;
-                }
-                BlockPos p = c.offset(dx, 0, dz);
-                if (ax <= 1 && az <= 1) {
-                    level.setBlockAndUpdate(p, ModItems.ECHO_PORTAL.defaultBlockState());
-                } else {
-                    net.minecraft.core.Direction facing = dz == -2 ? net.minecraft.core.Direction.SOUTH : dz == 2 ? net.minecraft.core.Direction.NORTH
-                        : dx == -2 ? net.minecraft.core.Direction.EAST : net.minecraft.core.Direction.WEST;
-                    level.setBlockAndUpdate(p, ModItems.ECHO_PORTAL_FRAME.defaultBlockState()
-                        .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, facing)
-                        .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EYE, true));
-                }
-            }
+        for (int dy = 0; dy <= 3; dy++) {
+            level.setBlockAndUpdate(c.offset(0, dy, 0), bedrock);
+        }
+        net.minecraft.core.Direction[] sides = {net.minecraft.core.Direction.NORTH, net.minecraft.core.Direction.SOUTH, net.minecraft.core.Direction.EAST, net.minecraft.core.Direction.WEST};
+        for (net.minecraft.core.Direction side : sides) {
+            level.setBlockAndUpdate(c.offset(side.getStepX(), 2, side.getStepZ()), net.minecraft.world.level.block.Blocks.WALL_TORCH.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.WallTorchBlock.FACING, side));
         }
     }
 
     /** All crystals were freed from wool: close the portal and let the dragon come back. */
     private static void reopenFight(ServerLevel level, List<ServerPlayer> players, BlockPos portal) {
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                level.setBlockAndUpdate(portal.offset(dx, 0, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                if (level.getBlockState(portal.offset(dx, 0, dz)).is(ModItems.ECHO_PORTAL)) {
+                    level.setBlockAndUpdate(portal.offset(dx, 0, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                }
             }
         }
         level.setBlockAndUpdate(MARKER, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
